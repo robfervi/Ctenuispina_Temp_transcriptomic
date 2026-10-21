@@ -1,0 +1,7 @@
+Reference data and databases used in the analysis
+
+Genome            GCA_984588355.1 (eaCosTenu1.1), NCBI GenBank, ATLASea programme
+SortMeRNA         default rRNA reference database v4.3 (smr_v4.3_default_db.fasta), SortMeRNA 4.3.6
+Kraken2           custom database (bacteria, archaea, viral and human libraries), Kraken2 2.17.1
+eggNOG            eggNOG database 5.0.2, eggNOG-mapper 2.1.15 with DIAMOND 2.0.15, run on 2026-09-28
+Adapters          adapter.fa, sequences supplied by the sequencing provider (Novogene)

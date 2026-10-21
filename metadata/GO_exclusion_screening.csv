@@ -1,0 +1,783 @@
+GO.ID,Term,decision,category,reason
+GO:0000749,response to pheromone triggering conjugation with cellular fusion,exclude,GO taxon constraint,"Formal GO taxon constraint excludes Asteroidea: only in Fungi; only in union of Fungi, NCBITaxon:5782 (inherited from conjugation with cellular fusion, GO:0000747)"
+GO:0000935,division septum,exclude,GO taxon constraint,"Formal GO taxon constraint excludes Asteroidea: only in union of Bacteria, Fungi (inherited from cell septum, GO:0030428)"
+GO:0001700,embryonic development via the syncytial blastoderm,exclude,GO taxon constraint,Formal GO taxon constraint excludes Asteroidea: only in Insecta
+GO:0001701,in utero embryonic development,exclude,GO taxon constraint,"Formal GO taxon constraint excludes Asteroidea: only in NCBITaxon:32525; only in Chordata (inherited from chordate embryonic development, GO:0043009)"
+GO:0001745,compound eye morphogenesis,exclude,GO taxon constraint,Formal GO taxon constraint excludes Asteroidea: only in Arthropoda
+GO:0001773,myeloid dendritic cell activation,exclude,GO taxon constraint,"Formal GO taxon constraint excludes Asteroidea: only in Vertebrata (inherited from leukocyte activation, GO:0045321)"
+GO:0001783,B cell apoptotic process,exclude,GO taxon constraint,"Formal GO taxon constraint excludes Asteroidea: only in Vertebrata (inherited from leukocyte apoptotic process, GO:0071887)"
+GO:0001798,positive regulation of type IIa hypersensitivity,exclude,GO taxon constraint,"Formal GO taxon constraint excludes Asteroidea: only in Vertebrata (inherited from leukocyte mediated immunity, GO:0002443); only in Vertebrata (inherited from inflammatory response, GO:0006954)"
+GO:0001829,trophectodermal cell differentiation,exclude,GO taxon constraint,"Formal GO taxon constraint excludes Asteroidea: only in NCBITaxon:32525 (inherited from in utero embryonic development, GO:0001701); only in NCBITaxon:32525 (inherited from blastocyst development, GO:0001824); only in Chordata (inherited from chordate embryonic development, GO:0043009)"
+GO:0001832,blastocyst growth,exclude,GO taxon constraint,"Formal GO taxon constraint excludes Asteroidea: only in NCBITaxon:32525 (inherited from in utero embryonic development, GO:0001701); only in NCBITaxon:32525 (inherited from blastocyst development, GO:0001824); only in Chordata (inherited from chordate embryonic development, GO:0043009)"
+GO:0001833,inner cell mass cell proliferation,exclude,GO taxon constraint,"Formal GO taxon constraint excludes Asteroidea: only in NCBITaxon:32525 (inherited from in utero embryonic development, GO:0001701); only in NCBITaxon:32525 (inherited from blastocyst development, GO:0001824); only in Chordata (inherited from chordate embryonic development, GO:0043009)"
+GO:0001840,neural plate development,exclude,GO taxon constraint,"Formal GO taxon constraint excludes Asteroidea: only in Chordata (inherited from chordate embryonic development, GO:0043009)"
+GO:0001843,neural tube closure,exclude,GO taxon constraint,"Formal GO taxon constraint excludes Asteroidea: only in Chordata (inherited from chordate embryonic development, GO:0043009)"
+GO:0001890,placenta development,exclude,GO taxon constraint,Formal GO taxon constraint excludes Asteroidea: only in NCBITaxon:32525
+GO:0001892,embryonic placenta development,exclude,GO taxon constraint,"Formal GO taxon constraint excludes Asteroidea: only in NCBITaxon:32525 (inherited from in utero embryonic development, GO:0001701); only in NCBITaxon:32525 (inherited from placenta development, GO:0001890); only in Chordata (inherited from chordate embryonic development, GO:0043009)"
+GO:0001916,positive regulation of T cell mediated cytotoxicity,exclude,GO taxon constraint,"Formal GO taxon constraint excludes Asteroidea: only in Vertebrata (inherited from leukocyte mediated cytotoxicity, GO:0001909); only in Vertebrata (inherited from leukocyte mediated immunity, GO:0002443)"
+GO:0002274,myeloid leukocyte activation,exclude,GO taxon constraint,"Formal GO taxon constraint excludes Asteroidea: only in Vertebrata (inherited from leukocyte activation, GO:0045321)"
+GO:0002275,myeloid cell activation involved in immune response,exclude,GO taxon constraint,"Formal GO taxon constraint excludes Asteroidea: only in Vertebrata (inherited from leukocyte activation, GO:0045321)"
+GO:0002283,neutrophil activation involved in immune response,exclude,GO taxon constraint,"Formal GO taxon constraint excludes Asteroidea: only in Vertebrata (inherited from leukocyte activation, GO:0045321)"
+GO:0002313,mature B cell differentiation involved in immune response,exclude,GO taxon constraint,"Formal GO taxon constraint excludes Asteroidea: only in Vertebrata (inherited from leukocyte activation, GO:0045321)"
+GO:0002335,mature B cell differentiation,exclude,GO taxon constraint,"Formal GO taxon constraint excludes Asteroidea: only in Vertebrata (inherited from leukocyte activation, GO:0045321)"
+GO:0002360,T cell lineage commitment,exclude,GO taxon constraint,"Formal GO taxon constraint excludes Asteroidea: only in Vertebrata (inherited from leukocyte activation, GO:0045321)"
+GO:0002366,leukocyte activation involved in immune response,exclude,GO taxon constraint,"Formal GO taxon constraint excludes Asteroidea: only in Vertebrata (inherited from leukocyte activation, GO:0045321)"
+GO:0002369,T cell cytokine production,exclude,GO taxon constraint,"Formal GO taxon constraint excludes Asteroidea: only in Vertebrata (inherited from leukocyte mediated immunity, GO:0002443)"
+GO:0002437,inflammatory response to antigenic stimulus,exclude,GO taxon constraint,"Formal GO taxon constraint excludes Asteroidea: only in Vertebrata (inherited from inflammatory response, GO:0006954)"
+GO:0002446,neutrophil mediated immunity,exclude,GO taxon constraint,"Formal GO taxon constraint excludes Asteroidea: only in Vertebrata (inherited from leukocyte mediated immunity, GO:0002443)"
+GO:0002455,humoral immune response mediated by circulating immunoglobulin,exclude,GO taxon constraint,"Formal GO taxon constraint excludes Asteroidea: only in Vertebrata (inherited from leukocyte mediated immunity, GO:0002443)"
+GO:0002523,leukocyte migration involved in inflammatory response,exclude,GO taxon constraint,"Formal GO taxon constraint excludes Asteroidea: only in Vertebrata (inherited from inflammatory response, GO:0006954); only in Vertebrata (inherited from leukocyte migration, GO:0050900)"
+GO:0002526,acute inflammatory response,exclude,GO taxon constraint,"Formal GO taxon constraint excludes Asteroidea: only in Vertebrata (inherited from inflammatory response, GO:0006954)"
+GO:0002532,production of molecular mediator involved in inflammatory response,exclude,GO taxon constraint,"Formal GO taxon constraint excludes Asteroidea: only in Vertebrata (inherited from inflammatory response, GO:0006954)"
+GO:0002673,regulation of acute inflammatory response,exclude,GO taxon constraint,"Formal GO taxon constraint excludes Asteroidea: only in Vertebrata (inherited from inflammatory response, GO:0006954)"
+GO:0002687,positive regulation of leukocyte migration,exclude,GO taxon constraint,"Formal GO taxon constraint excludes Asteroidea: only in Vertebrata (inherited from leukocyte migration, GO:0050900)"
+GO:0002689,negative regulation of leukocyte chemotaxis,exclude,GO taxon constraint,"Formal GO taxon constraint excludes Asteroidea: only in Vertebrata (inherited from leukocyte migration, GO:0050900)"
+GO:0002695,negative regulation of leukocyte activation,exclude,GO taxon constraint,"Formal GO taxon constraint excludes Asteroidea: only in Vertebrata (inherited from leukocyte activation, GO:0045321)"
+GO:0002709,regulation of T cell mediated immunity,exclude,GO taxon constraint,"Formal GO taxon constraint excludes Asteroidea: only in Vertebrata (inherited from leukocyte mediated immunity, GO:0002443)"
+GO:0002711,positive regulation of T cell mediated immunity,exclude,GO taxon constraint,"Formal GO taxon constraint excludes Asteroidea: only in Vertebrata (inherited from leukocyte mediated immunity, GO:0002443)"
+GO:0002724,regulation of T cell cytokine production,exclude,GO taxon constraint,"Formal GO taxon constraint excludes Asteroidea: only in Vertebrata (inherited from leukocyte mediated immunity, GO:0002443)"
+GO:0002726,positive regulation of T cell cytokine production,exclude,GO taxon constraint,"Formal GO taxon constraint excludes Asteroidea: only in Vertebrata (inherited from leukocyte mediated immunity, GO:0002443)"
+GO:0005917,nephrocyte diaphragm,exclude,GO taxon constraint,Formal GO taxon constraint excludes Asteroidea: only in Insecta
+GO:0006954,inflammatory response,exclude,GO taxon constraint,Formal GO taxon constraint excludes Asteroidea: only in Vertebrata
+GO:0006958,"complement activation, classical pathway",exclude,GO taxon constraint,"Formal GO taxon constraint excludes Asteroidea: only in Vertebrata (inherited from leukocyte mediated immunity, GO:0002443)"
+GO:0007295,growth of a germarium-derived egg chamber,exclude,GO taxon constraint,Formal GO taxon constraint excludes Asteroidea: only in Insecta
+GO:0007297,follicle cell of egg chamber migration,exclude,GO taxon constraint,"Formal GO taxon constraint excludes Asteroidea: only in Insecta; only in Arthropoda (inherited from follicle cell of egg chamber development, GO:0030707)"
+GO:0007298,border follicle cell migration,exclude,GO taxon constraint,"Formal GO taxon constraint excludes Asteroidea: only in Insecta (inherited from follicle cell of egg chamber migration, GO:0007297); only in Arthropoda (inherited from follicle cell of egg chamber development, GO:0030707)"
+GO:0007377,germ-band extension,exclude,GO taxon constraint,"Formal GO taxon constraint excludes Asteroidea: only in Protostomia (inherited from gastrulation with mouth forming first, GO:0001703)"
+GO:0007391,dorsal closure,exclude,GO taxon constraint,"Formal GO taxon constraint excludes Asteroidea: only in Insecta (inherited from embryonic development via the syncytial blastoderm, GO:0001700)"
+GO:0007427,"epithelial cell migration, open tracheal system",exclude,GO taxon constraint,"Formal GO taxon constraint excludes Asteroidea: only in Protostomia; only in Arthropoda (inherited from open tracheal system development, GO:0007424)"
+GO:0007428,"primary branching, open tracheal system",exclude,GO taxon constraint,"Formal GO taxon constraint excludes Asteroidea: only in Protostomia; only in Arthropoda (inherited from open tracheal system development, GO:0007424)"
+GO:0007445,determination of imaginal disc primordium,exclude,GO taxon constraint,"Formal GO taxon constraint excludes Asteroidea: only in Arthropoda (inherited from imaginal disc development, GO:0007444)"
+GO:0007460,R8 cell fate commitment,exclude,GO taxon constraint,"Formal GO taxon constraint excludes Asteroidea: only in Arthropoda (inherited from compound eye morphogenesis, GO:0001745)"
+GO:0007464,R3/R4 cell fate commitment,exclude,GO taxon constraint,"Formal GO taxon constraint excludes Asteroidea: only in Arthropoda (inherited from compound eye morphogenesis, GO:0001745)"
+GO:0007503,fat body development,exclude,GO taxon constraint,Formal GO taxon constraint excludes Asteroidea: only in Arthropoda
+GO:0007593,chitin-based cuticle sclerotization,exclude,GO taxon constraint,"Formal GO taxon constraint excludes Asteroidea: only in Arthropoda (inherited from molting cycle, chitin-based cuticle, GO:0007591)"
+GO:0008258,head involution,exclude,GO taxon constraint,"Formal GO taxon constraint excludes Asteroidea: only in Insecta (inherited from embryonic development via the syncytial blastoderm, GO:0001700)"
+GO:0009236,cobalamin biosynthetic process,exclude,GO taxon constraint,"Formal GO taxon constraint excludes Asteroidea: only in union of Archaea, Bacteria"
+GO:0009664,plant-type cell wall organization,exclude,GO taxon constraint,"Formal GO taxon constraint excludes Asteroidea: only in Viridiplantae; only in Viridiplantae (inherited from plant-type cell wall organization or biogenesis, GO:0071669)"
+GO:0009832,plant-type cell wall biogenesis,exclude,GO taxon constraint,"Formal GO taxon constraint excludes Asteroidea: only in Viridiplantae; only in Viridiplantae (inherited from plant-type cell wall organization or biogenesis, GO:0071669)"
+GO:0010306,rhamnogalacturonan II biosynthetic process,exclude,GO taxon constraint,"Formal GO taxon constraint excludes Asteroidea: only in Viridiplantae (inherited from plant-type cell wall organization, GO:0009664); only in Viridiplantae (inherited from plant-type cell wall biogenesis, GO:0009832); only in Viridiplantae (inherited from cell wall pectin biosynthetic process, GO:0052325); only in Viridiplantae (inherited from plant-type cell wall organization or biogenesis, GO:0071669)"
+GO:0010758,regulation of macrophage chemotaxis,exclude,GO taxon constraint,"Formal GO taxon constraint excludes Asteroidea: only in Vertebrata (inherited from leukocyte migration, GO:0050900)"
+GO:0010760,negative regulation of macrophage chemotaxis,exclude,GO taxon constraint,"Formal GO taxon constraint excludes Asteroidea: only in Vertebrata (inherited from leukocyte migration, GO:0050900)"
+GO:0014020,primary neural tube formation,exclude,GO taxon constraint,"Formal GO taxon constraint excludes Asteroidea: only in Chordata (inherited from chordate embryonic development, GO:0043009)"
+GO:0014034,neural crest cell fate commitment,exclude,GO taxon constraint,"Formal GO taxon constraint excludes Asteroidea: only in Chordata (inherited from chordate embryonic development, GO:0043009)"
+GO:0016335,morphogenesis of larval imaginal disc epithelium,exclude,GO taxon constraint,"Formal GO taxon constraint excludes Asteroidea: only in Arthropoda (inherited from instar larval or pupal development, GO:0002165); only in Arthropoda (inherited from imaginal disc development, GO:0007444)"
+GO:0021943,formation of radial glial scaffolds,exclude,GO taxon constraint,"Formal GO taxon constraint excludes Asteroidea: only in Craniata (inherited from cell migration in hindbrain, GO:0021535)"
+GO:0021997,neural plate axis specification,exclude,GO taxon constraint,"Formal GO taxon constraint excludes Asteroidea: only in Chordata (inherited from chordate embryonic development, GO:0043009)"
+GO:0022006,zona limitans intrathalamica formation,exclude,GO taxon constraint,"Formal GO taxon constraint excludes Asteroidea: only in Chordata (inherited from chordate embryonic development, GO:0043009)"
+GO:0030098,lymphocyte differentiation,exclude,GO taxon constraint,"Formal GO taxon constraint excludes Asteroidea: only in Vertebrata (inherited from leukocyte activation, GO:0045321)"
+GO:0030183,B cell differentiation,exclude,GO taxon constraint,"Formal GO taxon constraint excludes Asteroidea: only in Vertebrata (inherited from leukocyte activation, GO:0045321)"
+GO:0030217,T cell differentiation,exclude,GO taxon constraint,"Formal GO taxon constraint excludes Asteroidea: only in Vertebrata (inherited from leukocyte activation, GO:0045321)"
+GO:0030428,cell septum,exclude,GO taxon constraint,"Formal GO taxon constraint excludes Asteroidea: only in union of Bacteria, Fungi"
+GO:0030888,regulation of B cell proliferation,exclude,GO taxon constraint,"Formal GO taxon constraint excludes Asteroidea: only in Vertebrata (inherited from leukocyte activation, GO:0045321); only in Vertebrata (inherited from leukocyte proliferation, GO:0070661)"
+GO:0032945,negative regulation of mononuclear cell proliferation,exclude,GO taxon constraint,"Formal GO taxon constraint excludes Asteroidea: only in Vertebrata (inherited from leukocyte proliferation, GO:0070661)"
+GO:0033504,floor plate development,exclude,GO taxon constraint,"Formal GO taxon constraint excludes Asteroidea: only in Chordata (inherited from chordate embryonic development, GO:0043009)"
+GO:0033505,floor plate morphogenesis,exclude,GO taxon constraint,"Formal GO taxon constraint excludes Asteroidea: only in Chordata (inherited from chordate embryonic development, GO:0043009)"
+GO:0033598,mammary gland epithelial cell proliferation,exclude,GO taxon constraint,"Formal GO taxon constraint excludes Asteroidea: only in Mammalia (inherited from mammary gland development, GO:0030879)"
+GO:0033600,negative regulation of mammary gland epithelial cell proliferation,exclude,GO taxon constraint,"Formal GO taxon constraint excludes Asteroidea: only in Mammalia (inherited from mammary gland development, GO:0030879)"
+GO:0034306,regulation of sexual sporulation,exclude,GO taxon constraint,Formal GO taxon constraint excludes Asteroidea: only in Fungi
+GO:0034307,regulation of ascospore formation,exclude,GO taxon constraint,"Formal GO taxon constraint excludes Asteroidea: only in NCBITaxon:4890 (inherited from ascospore formation, GO:0030437)"
+GO:0035001,"dorsal trunk growth, open tracheal system",exclude,GO taxon constraint,"Formal GO taxon constraint excludes Asteroidea: only in Insecta; only in Arthropoda (inherited from open tracheal system development, GO:0007424)"
+GO:0035099,hemocyte migration,exclude,GO taxon constraint,Formal GO taxon constraint excludes Asteroidea: only in Arthropoda
+GO:0035147,"branch fusion, open tracheal system",exclude,GO taxon constraint,"Formal GO taxon constraint excludes Asteroidea: only in Protostomia; only in Arthropoda (inherited from open tracheal system development, GO:0007424)"
+GO:0035149,"lumen formation, open tracheal system",exclude,GO taxon constraint,"Formal GO taxon constraint excludes Asteroidea: only in Protostomia (inherited from regulation of tube architecture, open tracheal system, GO:0035152); only in Arthropoda (inherited from open tracheal system development, GO:0007424)"
+GO:0035154,"terminal cell fate specification, open tracheal system",exclude,GO taxon constraint,"Formal GO taxon constraint excludes Asteroidea: only in Insecta (inherited from epithelial cell type specification, open tracheal system, GO:0035153); only in Arthropoda (inherited from open tracheal system development, GO:0007424)"
+GO:0035155,"negative regulation of terminal cell fate specification, open tracheal system",exclude,GO taxon constraint,"Formal GO taxon constraint excludes Asteroidea: only in Insecta (inherited from epithelial cell type specification, open tracheal system, GO:0035153); only in Insecta; only in Arthropoda (inherited from open tracheal system development, GO:0007424)"
+GO:0035156,fusion cell fate specification,exclude,GO taxon constraint,"Formal GO taxon constraint excludes Asteroidea: only in Insecta (inherited from epithelial cell type specification, open tracheal system, GO:0035153); only in Arthropoda (inherited from open tracheal system development, GO:0007424)"
+GO:0035157,negative regulation of fusion cell fate specification,exclude,GO taxon constraint,"Formal GO taxon constraint excludes Asteroidea: only in Insecta (inherited from epithelial cell type specification, open tracheal system, GO:0035153); only in Insecta; only in Arthropoda (inherited from open tracheal system development, GO:0007424)"
+GO:0035225,determination of genital disc primordium,exclude,GO taxon constraint,"Formal GO taxon constraint excludes Asteroidea: only in Arthropoda (inherited from imaginal disc development, GO:0007444)"
+GO:0035323,male germline ring canal,exclude,GO taxon constraint,"Formal GO taxon constraint excludes Asteroidea: only in Arthropoda (inherited from germline ring canal, GO:0045172)"
+GO:0035710,"CD4-positive, alpha-beta T cell activation",exclude,GO taxon constraint,"Formal GO taxon constraint excludes Asteroidea: only in Vertebrata (inherited from leukocyte activation, GO:0045321)"
+GO:0035711,T-helper 1 cell activation,exclude,GO taxon constraint,"Formal GO taxon constraint excludes Asteroidea: only in Vertebrata (inherited from leukocyte activation, GO:0045321)"
+GO:0036230,granulocyte activation,exclude,GO taxon constraint,"Formal GO taxon constraint excludes Asteroidea: only in Vertebrata (inherited from leukocyte activation, GO:0045321)"
+GO:0036336,dendritic cell migration,exclude,GO taxon constraint,"Formal GO taxon constraint excludes Asteroidea: only in Vertebrata (inherited from leukocyte migration, GO:0050900)"
+GO:0038158,granulocyte colony-stimulating factor signaling pathway,exclude,GO taxon constraint,Formal GO taxon constraint excludes Asteroidea: only in Vertebrata
+GO:0042098,T cell proliferation,exclude,GO taxon constraint,"Formal GO taxon constraint excludes Asteroidea: only in Vertebrata (inherited from leukocyte activation, GO:0045321); only in Vertebrata (inherited from leukocyte proliferation, GO:0070661)"
+GO:0042110,T cell activation,exclude,GO taxon constraint,"Formal GO taxon constraint excludes Asteroidea: only in Vertebrata (inherited from leukocyte activation, GO:0045321)"
+GO:0042113,B cell activation,exclude,GO taxon constraint,"Formal GO taxon constraint excludes Asteroidea: only in Vertebrata (inherited from leukocyte activation, GO:0045321)"
+GO:0042116,macrophage activation,exclude,GO taxon constraint,"Formal GO taxon constraint excludes Asteroidea: only in Vertebrata (inherited from leukocyte activation, GO:0045321)"
+GO:0042130,negative regulation of T cell proliferation,exclude,GO taxon constraint,"Formal GO taxon constraint excludes Asteroidea: only in Vertebrata (inherited from leukocyte activation, GO:0045321); only in Vertebrata (inherited from leukocyte proliferation, GO:0070661)"
+GO:0042475,odontogenesis of dentin-containing tooth,exclude,GO taxon constraint,Formal GO taxon constraint excludes Asteroidea: only in Chordata
+GO:0042688,crystal cell differentiation,exclude,GO taxon constraint,"Formal GO taxon constraint excludes Asteroidea: only in Arthropoda (inherited from hemocyte differentiation, GO:0042386)"
+GO:0042689,regulation of crystal cell differentiation,exclude,GO taxon constraint,"Formal GO taxon constraint excludes Asteroidea: only in Arthropoda (inherited from hemocyte differentiation, GO:0042386)"
+GO:0042691,positive regulation of crystal cell differentiation,exclude,GO taxon constraint,"Formal GO taxon constraint excludes Asteroidea: only in Arthropoda (inherited from hemocyte differentiation, GO:0042386)"
+GO:0043011,myeloid dendritic cell differentiation,exclude,GO taxon constraint,"Formal GO taxon constraint excludes Asteroidea: only in Vertebrata (inherited from leukocyte activation, GO:0045321)"
+GO:0043032,positive regulation of macrophage activation,exclude,GO taxon constraint,"Formal GO taxon constraint excludes Asteroidea: only in Vertebrata (inherited from leukocyte activation, GO:0045321)"
+GO:0043299,leukocyte degranulation,exclude,GO taxon constraint,Formal GO taxon constraint excludes Asteroidea: only in Vertebrata
+GO:0043312,neutrophil degranulation,exclude,GO taxon constraint,"Formal GO taxon constraint excludes Asteroidea: only in Vertebrata (inherited from leukocyte mediated immunity, GO:0002443); only in Vertebrata (inherited from leukocyte degranulation, GO:0043299); only in Vertebrata (inherited from leukocyte activation, GO:0045321)"
+GO:0044849,estrous cycle,exclude,GO taxon constraint,Formal GO taxon constraint excludes Asteroidea: only in NCBITaxon:32525
+GO:0045058,T cell selection,exclude,GO taxon constraint,"Formal GO taxon constraint excludes Asteroidea: only in Vertebrata (inherited from leukocyte activation, GO:0045321)"
+GO:0045467,R7 cell development,exclude,GO taxon constraint,"Formal GO taxon constraint excludes Asteroidea: only in Arthropoda (inherited from compound eye morphogenesis, GO:0001745)"
+GO:0045577,regulation of B cell differentiation,exclude,GO taxon constraint,"Formal GO taxon constraint excludes Asteroidea: only in Vertebrata (inherited from leukocyte activation, GO:0045321)"
+GO:0045580,regulation of T cell differentiation,exclude,GO taxon constraint,"Formal GO taxon constraint excludes Asteroidea: only in Vertebrata (inherited from leukocyte activation, GO:0045321)"
+GO:0045581,negative regulation of T cell differentiation,exclude,GO taxon constraint,"Formal GO taxon constraint excludes Asteroidea: only in Vertebrata (inherited from leukocyte cell-cell adhesion, GO:0007159); only in Vertebrata (inherited from leukocyte activation, GO:0045321)"
+GO:0045582,positive regulation of T cell differentiation,exclude,GO taxon constraint,"Formal GO taxon constraint excludes Asteroidea: only in Vertebrata (inherited from leukocyte cell-cell adhesion, GO:0007159); only in Vertebrata (inherited from leukocyte activation, GO:0045321)"
+GO:0045612,positive regulation of hemocyte differentiation,exclude,GO taxon constraint,"Formal GO taxon constraint excludes Asteroidea: only in Arthropoda (inherited from hemocyte differentiation, GO:0042386)"
+GO:0045619,regulation of lymphocyte differentiation,exclude,GO taxon constraint,"Formal GO taxon constraint excludes Asteroidea: only in Vertebrata (inherited from leukocyte activation, GO:0045321)"
+GO:0045620,negative regulation of lymphocyte differentiation,exclude,GO taxon constraint,"Formal GO taxon constraint excludes Asteroidea: only in Vertebrata (inherited from leukocyte activation, GO:0045321)"
+GO:0045621,positive regulation of lymphocyte differentiation,exclude,GO taxon constraint,"Formal GO taxon constraint excludes Asteroidea: only in Vertebrata (inherited from leukocyte activation, GO:0045321)"
+GO:0045676,regulation of R7 cell differentiation,exclude,GO taxon constraint,"Formal GO taxon constraint excludes Asteroidea: only in Arthropoda (inherited from compound eye morphogenesis, GO:0001745)"
+GO:0045678,positive regulation of R7 cell differentiation,exclude,GO taxon constraint,"Formal GO taxon constraint excludes Asteroidea: only in Arthropoda (inherited from compound eye morphogenesis, GO:0001745)"
+GO:0045830,positive regulation of isotype switching,exclude,GO taxon constraint,"Formal GO taxon constraint excludes Asteroidea: only in Vertebrata (inherited from leukocyte mediated immunity, GO:0002443); only in Vertebrata (inherited from leukocyte activation, GO:0045321)"
+GO:0046631,alpha-beta T cell activation,exclude,GO taxon constraint,"Formal GO taxon constraint excludes Asteroidea: only in Vertebrata (inherited from leukocyte activation, GO:0045321)"
+GO:0048056,R3/R4 cell differentiation,exclude,GO taxon constraint,"Formal GO taxon constraint excludes Asteroidea: only in Arthropoda (inherited from compound eye morphogenesis, GO:0001745)"
+GO:0048058,compound eye corneal lens development,exclude,GO taxon constraint,Formal GO taxon constraint excludes Asteroidea: only in Arthropoda
+GO:0048085,adult chitin-containing cuticle pigmentation,exclude,GO taxon constraint,"Formal GO taxon constraint excludes Asteroidea: only in Arthropoda (inherited from molting cycle, chitin-based cuticle, GO:0007591); only in Arthropoda"
+GO:0048099,"anterior/posterior lineage restriction, imaginal disc",exclude,GO taxon constraint,"Formal GO taxon constraint excludes Asteroidea: only in Arthropoda (inherited from imaginal disc development, GO:0007444)"
+GO:0048100,wing disc anterior/posterior pattern formation,exclude,GO taxon constraint,"Formal GO taxon constraint excludes Asteroidea: only in Arthropoda (inherited from imaginal disc development, GO:0007444)"
+GO:0048304,positive regulation of isotype switching to IgG isotypes,exclude,GO taxon constraint,"Formal GO taxon constraint excludes Asteroidea: only in Vertebrata (inherited from leukocyte mediated immunity, GO:0002443); only in Vertebrata (inherited from leukocyte activation, GO:0045321)"
+GO:0048704,embryonic skeletal system morphogenesis,exclude,GO taxon constraint,"Formal GO taxon constraint excludes Asteroidea: only in Chordata (inherited from chordate embryonic development, GO:0043009)"
+GO:0048706,embryonic skeletal system development,exclude,GO taxon constraint,"Formal GO taxon constraint excludes Asteroidea: only in Chordata (inherited from chordate embryonic development, GO:0043009)"
+GO:0050672,negative regulation of lymphocyte proliferation,exclude,GO taxon constraint,"Formal GO taxon constraint excludes Asteroidea: only in Vertebrata (inherited from leukocyte activation, GO:0045321); only in Vertebrata (inherited from leukocyte proliferation, GO:0070661)"
+GO:0050729,positive regulation of inflammatory response,exclude,GO taxon constraint,"Formal GO taxon constraint excludes Asteroidea: only in Vertebrata (inherited from inflammatory response, GO:0006954)"
+GO:0050863,regulation of T cell activation,exclude,GO taxon constraint,"Formal GO taxon constraint excludes Asteroidea: only in Vertebrata (inherited from leukocyte activation, GO:0045321)"
+GO:0050864,regulation of B cell activation,exclude,GO taxon constraint,"Formal GO taxon constraint excludes Asteroidea: only in Vertebrata (inherited from leukocyte activation, GO:0045321)"
+GO:0050868,negative regulation of T cell activation,exclude,GO taxon constraint,"Formal GO taxon constraint excludes Asteroidea: only in Vertebrata (inherited from leukocyte cell-cell adhesion, GO:0007159); only in Vertebrata (inherited from leukocyte activation, GO:0045321)"
+GO:0050870,positive regulation of T cell activation,exclude,GO taxon constraint,"Formal GO taxon constraint excludes Asteroidea: only in Vertebrata (inherited from leukocyte cell-cell adhesion, GO:0007159); only in Vertebrata (inherited from leukocyte activation, GO:0045321)"
+GO:0050871,positive regulation of B cell activation,exclude,GO taxon constraint,"Formal GO taxon constraint excludes Asteroidea: only in Vertebrata (inherited from leukocyte activation, GO:0045321)"
+GO:0051132,NK T cell activation,exclude,GO taxon constraint,"Formal GO taxon constraint excludes Asteroidea: only in Vertebrata (inherited from leukocyte activation, GO:0045321)"
+GO:0051133,regulation of NK T cell activation,exclude,GO taxon constraint,"Formal GO taxon constraint excludes Asteroidea: only in Vertebrata (inherited from leukocyte activation, GO:0045321)"
+GO:0051135,positive regulation of NK T cell activation,exclude,GO taxon constraint,"Formal GO taxon constraint excludes Asteroidea: only in Vertebrata (inherited from leukocyte activation, GO:0045321)"
+GO:0051250,negative regulation of lymphocyte activation,exclude,GO taxon constraint,"Formal GO taxon constraint excludes Asteroidea: only in Vertebrata (inherited from leukocyte activation, GO:0045321)"
+GO:0051251,positive regulation of lymphocyte activation,exclude,GO taxon constraint,"Formal GO taxon constraint excludes Asteroidea: only in Vertebrata (inherited from leukocyte activation, GO:0045321)"
+GO:0052325,cell wall pectin biosynthetic process,exclude,GO taxon constraint,"Formal GO taxon constraint excludes Asteroidea: only in Viridiplantae (inherited from plant-type cell wall organization, GO:0009664); only in Viridiplantae (inherited from plant-type cell wall biogenesis, GO:0009832); only in Viridiplantae; only in Viridiplantae (inherited from plant-type cell wall organization or biogenesis, GO:0071669)"
+GO:0052546,cell wall pectin metabolic process,exclude,GO taxon constraint,"Formal GO taxon constraint excludes Asteroidea: only in Viridiplantae (inherited from plant-type cell wall organization, GO:0009664); only in Viridiplantae (inherited from plant-type cell wall organization or biogenesis, GO:0071669)"
+GO:0060136,embryonic process involved in female pregnancy,exclude,GO taxon constraint,"Formal GO taxon constraint excludes Asteroidea: only in Mammalia (inherited from female pregnancy, GO:0007565)"
+GO:0060443,mammary gland morphogenesis,exclude,GO taxon constraint,"Formal GO taxon constraint excludes Asteroidea: only in Mammalia (inherited from mammary gland development, GO:0030879)"
+GO:0060446,branching involved in open tracheal system development,exclude,GO taxon constraint,"Formal GO taxon constraint excludes Asteroidea: only in Arthropoda (inherited from open tracheal system development, GO:0007424)"
+GO:0060598,dichotomous subdivision of terminal units involved in mammary gland duct morphogenesis,exclude,GO taxon constraint,"Formal GO taxon constraint excludes Asteroidea: only in Mammalia (inherited from mammary gland development, GO:0030879)"
+GO:0060603,mammary gland duct morphogenesis,exclude,GO taxon constraint,"Formal GO taxon constraint excludes Asteroidea: only in Mammalia (inherited from mammary gland development, GO:0030879)"
+GO:0060644,mammary gland epithelial cell differentiation,exclude,GO taxon constraint,"Formal GO taxon constraint excludes Asteroidea: only in Mammalia (inherited from mammary gland development, GO:0030879)"
+GO:0060669,embryonic placenta morphogenesis,exclude,GO taxon constraint,"Formal GO taxon constraint excludes Asteroidea: only in NCBITaxon:32525 (inherited from in utero embryonic development, GO:0001701); only in NCBITaxon:32525 (inherited from placenta development, GO:0001890); only in Chordata (inherited from chordate embryonic development, GO:0043009)"
+GO:0060674,placenta blood vessel development,exclude,GO taxon constraint,"Formal GO taxon constraint excludes Asteroidea: only in NCBITaxon:32525 (inherited from placenta development, GO:0001890)"
+GO:0060710,chorio-allantoic fusion,exclude,GO taxon constraint,"Formal GO taxon constraint excludes Asteroidea: only in NCBITaxon:32525 (inherited from in utero embryonic development, GO:0001701); only in NCBITaxon:32525 (inherited from placenta development, GO:0001890); only in Chordata (inherited from chordate embryonic development, GO:0043009)"
+GO:0060711,labyrinthine layer development,exclude,GO taxon constraint,"Formal GO taxon constraint excludes Asteroidea: only in NCBITaxon:32525 (inherited from in utero embryonic development, GO:0001701); only in NCBITaxon:32525 (inherited from placenta development, GO:0001890); only in Chordata (inherited from chordate embryonic development, GO:0043009)"
+GO:0060713,labyrinthine layer morphogenesis,exclude,GO taxon constraint,"Formal GO taxon constraint excludes Asteroidea: only in NCBITaxon:32525 (inherited from in utero embryonic development, GO:0001701); only in NCBITaxon:32525 (inherited from placenta development, GO:0001890); only in Chordata (inherited from chordate embryonic development, GO:0043009)"
+GO:0060789,hair follicle placode formation,exclude,GO taxon constraint,"Formal GO taxon constraint excludes Asteroidea: only in Mammalia (inherited from hair cycle, GO:0042633)"
+GO:0061180,mammary gland epithelium development,exclude,GO taxon constraint,"Formal GO taxon constraint excludes Asteroidea: only in Mammalia (inherited from mammary gland development, GO:0030879)"
+GO:0070230,positive regulation of lymphocyte apoptotic process,exclude,GO taxon constraint,"Formal GO taxon constraint excludes Asteroidea: only in Vertebrata (inherited from leukocyte apoptotic process, GO:0071887)"
+GO:0070236,negative regulation of activation-induced cell death of T cells,exclude,GO taxon constraint,"Formal GO taxon constraint excludes Asteroidea: only in Vertebrata (inherited from leukocyte homeostasis, GO:0001776); only in Vertebrata (inherited from leukocyte apoptotic process, GO:0071887)"
+GO:0071507,pheromone response MAPK cascade,exclude,GO taxon constraint,"Formal GO taxon constraint excludes Asteroidea: only in union of Fungi, NCBITaxon:5782 (inherited from conjugation with cellular fusion, GO:0000747)"
+GO:0071669,plant-type cell wall organization or biogenesis,exclude,GO taxon constraint,Formal GO taxon constraint excludes Asteroidea: only in Viridiplantae
+GO:0071677,positive regulation of mononuclear cell migration,exclude,GO taxon constraint,"Formal GO taxon constraint excludes Asteroidea: only in Vertebrata (inherited from leukocyte migration, GO:0050900)"
+GO:0072498,embryonic skeletal joint development,exclude,GO taxon constraint,"Formal GO taxon constraint excludes Asteroidea: only in Chordata (inherited from chordate embryonic development, GO:0043009)"
+GO:0090244,Wnt signaling pathway involved in somitogenesis,exclude,GO taxon constraint,"Formal GO taxon constraint excludes Asteroidea: only in Chordata (inherited from chordate embryonic development, GO:0043009)"
+GO:0090245,axis elongation involved in somitogenesis,exclude,GO taxon constraint,"Formal GO taxon constraint excludes Asteroidea: only in Chordata (inherited from chordate embryonic development, GO:0043009)"
+GO:0090246,convergent extension involved in somitogenesis,exclude,GO taxon constraint,"Formal GO taxon constraint excludes Asteroidea: only in Chordata (inherited from chordate embryonic development, GO:0043009)"
+GO:0090299,regulation of neural crest formation,exclude,GO taxon constraint,"Formal GO taxon constraint excludes Asteroidea: only in Chordata (inherited from chordate embryonic development, GO:0043009)"
+GO:0090300,positive regulation of neural crest formation,exclude,GO taxon constraint,"Formal GO taxon constraint excludes Asteroidea: only in Chordata (inherited from chordate embryonic development, GO:0043009)"
+GO:0097186,amelogenesis,exclude,GO taxon constraint,"Formal GO taxon constraint excludes Asteroidea: only in Chordata (inherited from odontogenesis of dentin-containing tooth, GO:0042475)"
+GO:0097323,B cell adhesion,exclude,GO taxon constraint,"Formal GO taxon constraint excludes Asteroidea: only in Vertebrata (inherited from leukocyte cell-cell adhesion, GO:0007159)"
+GO:0110116,regulation of compound eye photoreceptor cell differentiation,exclude,GO taxon constraint,"Formal GO taxon constraint excludes Asteroidea: only in Arthropoda (inherited from compound eye morphogenesis, GO:0001745)"
+GO:0110117,positive regulation of compound eye photoreceptor cell differentiation,exclude,GO taxon constraint,"Formal GO taxon constraint excludes Asteroidea: only in Arthropoda (inherited from compound eye morphogenesis, GO:0001745)"
+GO:1900015,regulation of cytokine production involved in inflammatory response,exclude,GO taxon constraint,"Formal GO taxon constraint excludes Asteroidea: only in Vertebrata (inherited from inflammatory response, GO:0006954)"
+GO:1900098,regulation of plasma cell differentiation,exclude,GO taxon constraint,"Formal GO taxon constraint excludes Asteroidea: only in Vertebrata (inherited from leukocyte activation, GO:0045321)"
+GO:1900100,positive regulation of plasma cell differentiation,exclude,GO taxon constraint,"Formal GO taxon constraint excludes Asteroidea: only in Vertebrata (inherited from leukocyte activation, GO:0045321)"
+GO:1900746,regulation of vascular endothelial growth factor signaling pathway,exclude,GO taxon constraint,"Formal GO taxon constraint excludes Asteroidea: only in Vertebrata (inherited from vascular endothelial growth factor signaling pathway, GO:0038084)"
+GO:1900748,positive regulation of vascular endothelial growth factor signaling pathway,exclude,GO taxon constraint,"Formal GO taxon constraint excludes Asteroidea: only in Vertebrata (inherited from vascular endothelial growth factor signaling pathway, GO:0038084)"
+GO:1903037,regulation of leukocyte cell-cell adhesion,exclude,GO taxon constraint,"Formal GO taxon constraint excludes Asteroidea: only in Vertebrata (inherited from leukocyte cell-cell adhesion, GO:0007159)"
+GO:1903038,negative regulation of leukocyte cell-cell adhesion,exclude,GO taxon constraint,"Formal GO taxon constraint excludes Asteroidea: only in Vertebrata (inherited from leukocyte cell-cell adhesion, GO:0007159)"
+GO:1903039,positive regulation of leukocyte cell-cell adhesion,exclude,GO taxon constraint,"Formal GO taxon constraint excludes Asteroidea: only in Vertebrata (inherited from leukocyte cell-cell adhesion, GO:0007159)"
+GO:1903487,regulation of lactation,exclude,GO taxon constraint,"Formal GO taxon constraint excludes Asteroidea: only in Mammalia (inherited from lactation, GO:0007595); only in Mammalia (inherited from mammary gland development, GO:0030879)"
+GO:1903489,positive regulation of lactation,exclude,GO taxon constraint,"Formal GO taxon constraint excludes Asteroidea: only in Mammalia (inherited from lactation, GO:0007595); only in Mammalia (inherited from mammary gland development, GO:0030879)"
+GO:1990963,establishment of blood-retinal barrier,exclude,GO taxon constraint,Formal GO taxon constraint excludes Asteroidea: only in Vertebrata
+GO:2000274,"regulation of epithelial cell migration, open tracheal system",exclude,GO taxon constraint,"Formal GO taxon constraint excludes Asteroidea: only in Protostomia (inherited from epithelial cell migration, open tracheal system, GO:0007427); only in Arthropoda (inherited from open tracheal system development, GO:0007424)"
+GO:2000495,regulation of cell proliferation involved in compound eye morphogenesis,exclude,GO taxon constraint,"Formal GO taxon constraint excludes Asteroidea: only in Arthropoda (inherited from compound eye morphogenesis, GO:0001745)"
+GO:2000669,negative regulation of dendritic cell apoptotic process,exclude,GO taxon constraint,"Formal GO taxon constraint excludes Asteroidea: only in Vertebrata (inherited from leukocyte apoptotic process, GO:0071887)"
+GO:0001746,Bolwig's organ morphogenesis,exclude,arthropod or nematode structure,"Structure or process defined for insects, other arthropods or nematodes"
+GO:0005700,polytene chromosome,exclude,arthropod or nematode structure,"Structure or process defined for insects, other arthropods or nematodes"
+GO:0007307,eggshell chorion gene amplification,exclude,arthropod or nematode structure,"Structure or process defined for insects, other arthropods or nematodes"
+GO:0007319,negative regulation of oskar mRNA translation,exclude,arthropod or nematode structure,"Structure or process defined for insects, other arthropods or nematodes"
+GO:0007347,regulation of preblastoderm mitotic cell cycle,exclude,arthropod or nematode structure,"Structure or process defined for insects, other arthropods or nematodes"
+GO:0007356,thorax and anterior abdomen determination,exclude,arthropod or nematode structure,"Structure or process defined for insects, other arthropods or nematodes"
+GO:0007379,segment specification,exclude,arthropod or nematode structure,"Structure or process defined for insects, other arthropods or nematodes"
+GO:0030703,eggshell formation,exclude,arthropod or nematode structure,"Structure or process defined for insects, other arthropods or nematodes"
+GO:0035006,melanization defense response,exclude,arthropod or nematode structure,"Structure or process defined for insects, other arthropods or nematodes"
+GO:0035062,omega speckle,exclude,arthropod or nematode structure,"Structure or process defined for insects, other arthropods or nematodes"
+GO:0035080,heat shock-mediated polytene chromosome puffing,exclude,arthropod or nematode structure,"Structure or process defined for insects, other arthropods or nematodes"
+GO:0035287,head segmentation,exclude,arthropod or nematode structure,"Structure or process defined for insects, other arthropods or nematodes"
+GO:0035289,posterior head segmentation,exclude,arthropod or nematode structure,"Structure or process defined for insects, other arthropods or nematodes"
+GO:0036059,nephrocyte diaphragm assembly,exclude,arthropod or nematode structure,"Structure or process defined for insects, other arthropods or nematodes"
+GO:0044840,gut granule,exclude,arthropod or nematode structure,"Structure or process defined for insects, other arthropods or nematodes"
+GO:0044841,gut granule membrane,exclude,arthropod or nematode structure,"Structure or process defined for insects, other arthropods or nematodes"
+GO:0045035,sensory organ precursor cell division,exclude,arthropod or nematode structure,"Structure or process defined for insects, other arthropods or nematodes"
+GO:0045468,regulation of R8 cell spacing in compound eye,exclude,arthropod or nematode structure,"Structure or process defined for insects, other arthropods or nematodes"
+GO:0046011,regulation of oskar mRNA translation,exclude,arthropod or nematode structure,"Structure or process defined for insects, other arthropods or nematodes"
+GO:0048036,central complex development,exclude,arthropod or nematode structure,"Structure or process defined for insects, other arthropods or nematodes"
+GO:0048067,cuticle pigmentation,exclude,arthropod or nematode structure,"Structure or process defined for insects, other arthropods or nematodes"
+GO:0048079,regulation of cuticle pigmentation,exclude,arthropod or nematode structure,"Structure or process defined for insects, other arthropods or nematodes"
+GO:0048749,compound eye development,exclude,arthropod or nematode structure,"Structure or process defined for insects, other arthropods or nematodes"
+GO:0060233,oenocyte delamination,exclude,arthropod or nematode structure,"Structure or process defined for insects, other arthropods or nematodes"
+GO:0097467,type III terminal bouton,exclude,arthropod or nematode structure,"Structure or process defined for insects, other arthropods or nematodes"
+GO:1901693,negative regulation of compound eye retinal cell apoptotic process,exclude,arthropod or nematode structure,"Structure or process defined for insects, other arthropods or nematodes"
+GO:0034665,integrin alpha1-beta1 complex,exclude,chordate-specific protein,"Protein family or paralogue restricted to chordates or vertebrates (connexins, ErbB-4, vertebrate integrin heterodimers)"
+GO:0034666,integrin alpha2-beta1 complex,exclude,chordate-specific protein,"Protein family or paralogue restricted to chordates or vertebrates (connexins, ErbB-4, vertebrate integrin heterodimers)"
+GO:0034667,integrin alpha3-beta1 complex,exclude,chordate-specific protein,"Protein family or paralogue restricted to chordates or vertebrates (connexins, ErbB-4, vertebrate integrin heterodimers)"
+GO:0034677,integrin alpha7-beta1 complex,exclude,chordate-specific protein,"Protein family or paralogue restricted to chordates or vertebrates (connexins, ErbB-4, vertebrate integrin heterodimers)"
+GO:0034678,integrin alpha8-beta1 complex,exclude,chordate-specific protein,"Protein family or paralogue restricted to chordates or vertebrates (connexins, ErbB-4, vertebrate integrin heterodimers)"
+GO:0034679,integrin alpha9-beta1 complex,exclude,chordate-specific protein,"Protein family or paralogue restricted to chordates or vertebrates (connexins, ErbB-4, vertebrate integrin heterodimers)"
+GO:0034680,integrin alpha10-beta1 complex,exclude,chordate-specific protein,"Protein family or paralogue restricted to chordates or vertebrates (connexins, ErbB-4, vertebrate integrin heterodimers)"
+GO:0034681,integrin alpha11-beta1 complex,exclude,chordate-specific protein,"Protein family or paralogue restricted to chordates or vertebrates (connexins, ErbB-4, vertebrate integrin heterodimers)"
+GO:0034683,integrin alphav-beta3 complex,exclude,chordate-specific protein,"Protein family or paralogue restricted to chordates or vertebrates (connexins, ErbB-4, vertebrate integrin heterodimers)"
+GO:0035866,alphav-beta3 integrin-PKCalpha complex,exclude,chordate-specific protein,"Protein family or paralogue restricted to chordates or vertebrates (connexins, ErbB-4, vertebrate integrin heterodimers)"
+GO:0035867,alphav-beta3 integrin-IGF-1-IGF1R complex,exclude,chordate-specific protein,"Protein family or paralogue restricted to chordates or vertebrates (connexins, ErbB-4, vertebrate integrin heterodimers)"
+GO:0035868,alphav-beta3 integrin-HMGB1 complex,exclude,chordate-specific protein,"Protein family or paralogue restricted to chordates or vertebrates (connexins, ErbB-4, vertebrate integrin heterodimers)"
+GO:0071062,alphav-beta3 integrin-vitronectin complex,exclude,chordate-specific protein,"Protein family or paralogue restricted to chordates or vertebrates (connexins, ErbB-4, vertebrate integrin heterodimers)"
+GO:0071133,alpha9-beta1 integrin-ADAM8 complex,exclude,chordate-specific protein,"Protein family or paralogue restricted to chordates or vertebrates (connexins, ErbB-4, vertebrate integrin heterodimers)"
+GO:0071253,connexin binding,exclude,chordate-specific protein,"Protein family or paralogue restricted to chordates or vertebrates (connexins, ErbB-4, vertebrate integrin heterodimers)"
+GO:1990631,ErbB-4 class receptor binding,exclude,chordate-specific protein,"Protein family or paralogue restricted to chordates or vertebrates (connexins, ErbB-4, vertebrate integrin heterodimers)"
+GO:0000750,obsolete pheromone-dependent signal transduction involved in conjugation with cellular fusion,exclude,"fungal, plant or bacterial process","Process restricted to fungi, plants or prokaryotes"
+GO:0007232,osmosensory signaling pathway via Sho1 osmosensor,exclude,"fungal, plant or bacterial process","Process restricted to fungi, plants or prokaryotes"
+GO:0010396,obsolete rhamnogalacturonan II metabolic process,exclude,"fungal, plant or bacterial process","Process restricted to fungi, plants or prokaryotes"
+GO:0032005,obsolete signal transduction involved in positive regulation of conjugation with cellular fusion,exclude,"fungal, plant or bacterial process","Process restricted to fungi, plants or prokaryotes"
+GO:0042173,regulation of sporulation resulting in formation of a cellular spore,exclude,"fungal, plant or bacterial process","Process restricted to fungi, plants or prokaryotes"
+GO:0043937,regulation of sporulation,exclude,"fungal, plant or bacterial process","Process restricted to fungi, plants or prokaryotes"
+GO:0043940,regulation of sexual sporulation resulting in formation of a cellular spore,exclude,"fungal, plant or bacterial process","Process restricted to fungi, plants or prokaryotes"
+GO:0045488,pectin metabolic process,exclude,"fungal, plant or bacterial process","Process restricted to fungi, plants or prokaryotes"
+GO:0045489,pectin biosynthetic process,exclude,"fungal, plant or bacterial process","Process restricted to fungi, plants or prokaryotes"
+GO:0050515,4-(cytidine 5'-diphospho)-2-C-methyl-D-erythritol kinase activity,exclude,"fungal, plant or bacterial process","Process restricted to fungi, plants or prokaryotes"
+GO:0071554,cell wall organization or biogenesis,exclude,"fungal, plant or bacterial process","Process restricted to fungi, plants or prokaryotes"
+GO:0060323,head morphogenesis,exclude,head,Adult echinoderms lack a head; term defined for bilaterian heads
+GO:0097065,anterior head development,exclude,head,Adult echinoderms lack a head; term defined for bilaterian heads
+GO:0003128,heart field specification,exclude,heart,Heart and cardiac tissues are absent in echinoderms
+GO:0003148,outflow tract septum morphogenesis,exclude,heart,Heart and cardiac tissues are absent in echinoderms
+GO:0003151,outflow tract morphogenesis,exclude,heart,Heart and cardiac tissues are absent in echinoderms
+GO:0003171,atrioventricular valve development,exclude,heart,Heart and cardiac tissues are absent in echinoderms
+GO:0003177,pulmonary valve development,exclude,heart,Heart and cardiac tissues are absent in echinoderms
+GO:0003179,heart valve morphogenesis,exclude,heart,Heart and cardiac tissues are absent in echinoderms
+GO:0003180,aortic valve morphogenesis,exclude,heart,Heart and cardiac tissues are absent in echinoderms
+GO:0003184,pulmonary valve morphogenesis,exclude,heart,Heart and cardiac tissues are absent in echinoderms
+GO:0003197,endocardial cushion development,exclude,heart,Heart and cardiac tissues are absent in echinoderms
+GO:0003203,endocardial cushion morphogenesis,exclude,heart,Heart and cardiac tissues are absent in echinoderms
+GO:0003206,cardiac chamber morphogenesis,exclude,heart,Heart and cardiac tissues are absent in echinoderms
+GO:0003208,cardiac ventricle morphogenesis,exclude,heart,Heart and cardiac tissues are absent in echinoderms
+GO:0003209,cardiac atrium morphogenesis,exclude,heart,Heart and cardiac tissues are absent in echinoderms
+GO:0003228,atrial cardiac muscle tissue development,exclude,heart,Heart and cardiac tissues are absent in echinoderms
+GO:0003229,ventricular cardiac muscle tissue development,exclude,heart,Heart and cardiac tissues are absent in echinoderms
+GO:0003231,cardiac ventricle development,exclude,heart,Heart and cardiac tissues are absent in echinoderms
+GO:0003272,endocardial cushion formation,exclude,heart,Heart and cardiac tissues are absent in echinoderms
+GO:0003281,ventricular septum development,exclude,heart,Heart and cardiac tissues are absent in echinoderms
+GO:0003284,septum primum development,exclude,heart,Heart and cardiac tissues are absent in echinoderms
+GO:0003285,septum secundum development,exclude,heart,Heart and cardiac tissues are absent in echinoderms
+GO:0003289,atrial septum primum morphogenesis,exclude,heart,Heart and cardiac tissues are absent in echinoderms
+GO:0003290,atrial septum secundum morphogenesis,exclude,heart,Heart and cardiac tissues are absent in echinoderms
+GO:0007508,larval heart development,exclude,heart,Heart and cardiac tissues are absent in echinoderms
+GO:0010002,cardioblast differentiation,exclude,heart,Heart and cardiac tissues are absent in echinoderms
+GO:0010659,cardiac muscle cell apoptotic process,exclude,heart,Heart and cardiac tissues are absent in echinoderms
+GO:0010665,regulation of cardiac muscle cell apoptotic process,exclude,heart,Heart and cardiac tissues are absent in echinoderms
+GO:0035051,cardiocyte differentiation,exclude,heart,Heart and cardiac tissues are absent in echinoderms
+GO:0035904,aorta development,exclude,heart,Heart and cardiac tissues are absent in echinoderms
+GO:0035907,dorsal aorta development,exclude,heart,Heart and cardiac tissues are absent in echinoderms
+GO:0035909,aorta morphogenesis,exclude,heart,Heart and cardiac tissues are absent in echinoderms
+GO:0035912,dorsal aorta morphogenesis,exclude,heart,Heart and cardiac tissues are absent in echinoderms
+GO:0055008,cardiac muscle tissue morphogenesis,exclude,heart,Heart and cardiac tissues are absent in echinoderms
+GO:0055009,atrial cardiac muscle tissue morphogenesis,exclude,heart,Heart and cardiac tissues are absent in echinoderms
+GO:0055010,ventricular cardiac muscle tissue morphogenesis,exclude,heart,Heart and cardiac tissues are absent in echinoderms
+GO:0055012,ventricular cardiac muscle cell differentiation,exclude,heart,Heart and cardiac tissues are absent in echinoderms
+GO:0055015,ventricular cardiac muscle cell development,exclude,heart,Heart and cardiac tissues are absent in echinoderms
+GO:0060347,heart trabecula formation,exclude,heart,Heart and cardiac tissues are absent in echinoderms
+GO:0060411,cardiac septum morphogenesis,exclude,heart,Heart and cardiac tissues are absent in echinoderms
+GO:0060412,ventricular septum morphogenesis,exclude,heart,Heart and cardiac tissues are absent in echinoderms
+GO:0060976,coronary vasculature development,exclude,heart,Heart and cardiac tissues are absent in echinoderms
+GO:0060977,coronary vasculature morphogenesis,exclude,heart,Heart and cardiac tissues are absent in echinoderms
+GO:0061383,trabecula morphogenesis,exclude,heart,Heart and cardiac tissues are absent in echinoderms
+GO:0061384,heart trabecula morphogenesis,exclude,heart,Heart and cardiac tissues are absent in echinoderms
+GO:0097070,ductus arteriosus closure,exclude,heart,Heart and cardiac tissues are absent in echinoderms
+GO:1905178,regulation of cardiac muscle tissue regeneration,exclude,heart,Heart and cardiac tissues are absent in echinoderms
+GO:1905314,semi-lunar valve development,exclude,heart,Heart and cardiac tissues are absent in echinoderms
+GO:2000826,regulation of heart morphogenesis,exclude,heart,Heart and cardiac tissues are absent in echinoderms
+GO:0001655,urogenital system development,exclude,kidney,Kidney and nephric structures are absent in echinoderms
+GO:0001656,metanephros development,exclude,kidney,Kidney and nephric structures are absent in echinoderms
+GO:0001657,ureteric bud development,exclude,kidney,Kidney and nephric structures are absent in echinoderms
+GO:0001658,branching involved in ureteric bud morphogenesis,exclude,kidney,Kidney and nephric structures are absent in echinoderms
+GO:0001823,mesonephros development,exclude,kidney,Kidney and nephric structures are absent in echinoderms
+GO:0003094,glomerular filtration,exclude,kidney,Kidney and nephric structures are absent in echinoderms
+GO:0003105,negative regulation of glomerular filtration,exclude,kidney,Kidney and nephric structures are absent in echinoderms
+GO:0035814,negative regulation of renal sodium excretion,exclude,kidney,Kidney and nephric structures are absent in echinoderms
+GO:0036056,filtration diaphragm,exclude,kidney,Kidney and nephric structures are absent in echinoderms
+GO:0036058,filtration diaphragm assembly,exclude,kidney,Kidney and nephric structures are absent in echinoderms
+GO:0060675,ureteric bud morphogenesis,exclude,kidney,Kidney and nephric structures are absent in echinoderms
+GO:0060993,kidney morphogenesis,exclude,kidney,Kidney and nephric structures are absent in echinoderms
+GO:0061004,obsolete pattern specification involved in kidney development,exclude,kidney,Kidney and nephric structures are absent in echinoderms
+GO:0061213,positive regulation of mesonephros development,exclude,kidney,Kidney and nephric structures are absent in echinoderms
+GO:0061326,renal tubule development,exclude,kidney,Kidney and nephric structures are absent in echinoderms
+GO:0061333,renal tubule morphogenesis,exclude,kidney,Kidney and nephric structures are absent in echinoderms
+GO:0072006,nephron development,exclude,kidney,Kidney and nephric structures are absent in echinoderms
+GO:0072009,nephron epithelium development,exclude,kidney,Kidney and nephric structures are absent in echinoderms
+GO:0072013,glomus development,exclude,kidney,Kidney and nephric structures are absent in echinoderms
+GO:0072016,glomerular parietal epithelial cell development,exclude,kidney,Kidney and nephric structures are absent in echinoderms
+GO:0072027,connecting tubule development,exclude,kidney,Kidney and nephric structures are absent in echinoderms
+GO:0072028,nephron morphogenesis,exclude,kidney,Kidney and nephric structures are absent in echinoderms
+GO:0072044,collecting duct development,exclude,kidney,Kidney and nephric structures are absent in echinoderms
+GO:0072047,proximal/distal pattern formation involved in nephron development,exclude,kidney,Kidney and nephric structures are absent in echinoderms
+GO:0072048,renal system pattern specification,exclude,kidney,Kidney and nephric structures are absent in echinoderms
+GO:0072060,outer medullary collecting duct development,exclude,kidney,Kidney and nephric structures are absent in echinoderms
+GO:0072070,loop of Henle development,exclude,kidney,Kidney and nephric structures are absent in echinoderms
+GO:0072080,nephron tubule development,exclude,kidney,Kidney and nephric structures are absent in echinoderms
+GO:0072081,specification of nephron tubule identity,exclude,kidney,Kidney and nephric structures are absent in echinoderms
+GO:0072082,specification of proximal tubule identity,exclude,kidney,Kidney and nephric structures are absent in echinoderms
+GO:0072095,regulation of branch elongation involved in ureteric bud branching,exclude,kidney,Kidney and nephric structures are absent in echinoderms
+GO:0072107,positive regulation of ureteric bud formation,exclude,kidney,Kidney and nephric structures are absent in echinoderms
+GO:0072126,positive regulation of glomerular mesangial cell proliferation,exclude,kidney,Kidney and nephric structures are absent in echinoderms
+GO:0072135,kidney mesenchymal cell proliferation,exclude,kidney,Kidney and nephric structures are absent in echinoderms
+GO:0072136,metanephric mesenchymal cell proliferation involved in metanephros development,exclude,kidney,Kidney and nephric structures are absent in echinoderms
+GO:0072163,mesonephric epithelium development,exclude,kidney,Kidney and nephric structures are absent in echinoderms
+GO:0072164,mesonephric tubule development,exclude,kidney,Kidney and nephric structures are absent in echinoderms
+GO:0072170,metanephric tubule development,exclude,kidney,Kidney and nephric structures are absent in echinoderms
+GO:0072171,mesonephric tubule morphogenesis,exclude,kidney,Kidney and nephric structures are absent in echinoderms
+GO:0072189,ureter development,exclude,kidney,Kidney and nephric structures are absent in echinoderms
+GO:0072191,ureter smooth muscle development,exclude,kidney,Kidney and nephric structures are absent in echinoderms
+GO:0072193,ureter smooth muscle cell differentiation,exclude,kidney,Kidney and nephric structures are absent in echinoderms
+GO:0072195,kidney smooth muscle cell differentiation,exclude,kidney,Kidney and nephric structures are absent in echinoderms
+GO:0072203,cell proliferation involved in metanephros development,exclude,kidney,Kidney and nephric structures are absent in echinoderms
+GO:0072205,metanephric collecting duct development,exclude,kidney,Kidney and nephric structures are absent in echinoderms
+GO:0072234,metanephric nephron tubule development,exclude,kidney,Kidney and nephric structures are absent in echinoderms
+GO:0072243,metanephric nephron epithelium development,exclude,kidney,Kidney and nephric structures are absent in echinoderms
+GO:0072286,metanephric connecting tubule development,exclude,kidney,Kidney and nephric structures are absent in echinoderms
+GO:0072301,regulation of metanephric glomerular mesangial cell proliferation,exclude,kidney,Kidney and nephric structures are absent in echinoderms
+GO:0072303,positive regulation of glomerular metanephric mesangial cell proliferation,exclude,kidney,Kidney and nephric structures are absent in echinoderms
+GO:0090183,regulation of kidney development,exclude,kidney,Kidney and nephric structures are absent in echinoderms
+GO:0090184,positive regulation of kidney development,exclude,kidney,Kidney and nephric structures are absent in echinoderms
+GO:0090185,negative regulation of kidney development,exclude,kidney,Kidney and nephric structures are absent in echinoderms
+GO:0090189,regulation of branching involved in ureteric bud morphogenesis,exclude,kidney,Kidney and nephric structures are absent in echinoderms
+GO:0090190,positive regulation of branching involved in ureteric bud morphogenesis,exclude,kidney,Kidney and nephric structures are absent in echinoderms
+GO:0090193,positive regulation of glomerulus development,exclude,kidney,Kidney and nephric structures are absent in echinoderms
+GO:0097018,renal albumin absorption,exclude,kidney,Kidney and nephric structures are absent in echinoderms
+GO:0097254,renal tubular secretion,exclude,kidney,Kidney and nephric structures are absent in echinoderms
+GO:0097744,renal urate salt excretion,exclude,kidney,Kidney and nephric structures are absent in echinoderms
+GO:0098801,regulation of renal system process,exclude,kidney,Kidney and nephric structures are absent in echinoderms
+GO:1901724,positive regulation of cell proliferation involved in kidney development,exclude,kidney,Kidney and nephric structures are absent in echinoderms
+GO:2000061,regulation of ureter smooth muscle cell differentiation,exclude,kidney,Kidney and nephric structures are absent in echinoderms
+GO:2000062,negative regulation of ureter smooth muscle cell differentiation,exclude,kidney,Kidney and nephric structures are absent in echinoderms
+GO:2000063,positive regulation of ureter smooth muscle cell differentiation,exclude,kidney,Kidney and nephric structures are absent in echinoderms
+GO:2000356,regulation of kidney smooth muscle cell differentiation,exclude,kidney,Kidney and nephric structures are absent in echinoderms
+GO:2000357,negative regulation of kidney smooth muscle cell differentiation,exclude,kidney,Kidney and nephric structures are absent in echinoderms
+GO:2000358,positive regulation of kidney smooth muscle cell differentiation,exclude,kidney,Kidney and nephric structures are absent in echinoderms
+GO:2000477,regulation of metanephric podocyte development,exclude,kidney,Kidney and nephric structures are absent in echinoderms
+GO:2000478,positive regulation of metanephric podocyte development,exclude,kidney,Kidney and nephric structures are absent in echinoderms
+GO:2000532,regulation of renal albumin absorption,exclude,kidney,Kidney and nephric structures are absent in echinoderms
+GO:2000534,positive regulation of renal albumin absorption,exclude,kidney,Kidney and nephric structures are absent in echinoderms
+GO:2000590,negative regulation of metanephric mesenchymal cell migration,exclude,kidney,Kidney and nephric structures are absent in echinoderms
+GO:0001540,amyloid-beta binding,exclude,medical or pharmacological,"Human disease entity, pharmaceutical compound or vertebrate behavioural paradigm"
+GO:0001661,conditioned taste aversion,exclude,medical or pharmacological,"Human disease entity, pharmaceutical compound or vertebrate behavioural paradigm"
+GO:0002931,response to ischemia,exclude,medical or pharmacological,"Human disease entity, pharmaceutical compound or vertebrate behavioural paradigm"
+GO:0031000,response to caffeine,exclude,medical or pharmacological,"Human disease entity, pharmaceutical compound or vertebrate behavioural paradigm"
+GO:0034875,caffeine oxidase activity,exclude,medical or pharmacological,"Human disease entity, pharmaceutical compound or vertebrate behavioural paradigm"
+GO:0035094,response to nicotine,exclude,medical or pharmacological,"Human disease entity, pharmaceutical compound or vertebrate behavioural paradigm"
+GO:0036270,response to diuretic,exclude,medical or pharmacological,"Human disease entity, pharmaceutical compound or vertebrate behavioural paradigm"
+GO:0043215,daunorubicin transport,exclude,medical or pharmacological,"Human disease entity, pharmaceutical compound or vertebrate behavioural paradigm"
+GO:0061476,response to anticoagulant,exclude,medical or pharmacological,"Human disease entity, pharmaceutical compound or vertebrate behavioural paradigm"
+GO:0071316,cellular response to nicotine,exclude,medical or pharmacological,"Human disease entity, pharmaceutical compound or vertebrate behavioural paradigm"
+GO:0071548,response to dexamethasone,exclude,medical or pharmacological,"Human disease entity, pharmaceutical compound or vertebrate behavioural paradigm"
+GO:0072718,response to cisplatin,exclude,medical or pharmacological,"Human disease entity, pharmaceutical compound or vertebrate behavioural paradigm"
+GO:0072719,cellular response to cisplatin,exclude,medical or pharmacological,"Human disease entity, pharmaceutical compound or vertebrate behavioural paradigm"
+GO:0097242,amyloid-beta clearance,exclude,medical or pharmacological,"Human disease entity, pharmaceutical compound or vertebrate behavioural paradigm"
+GO:0097327,response to antineoplastic agent,exclude,medical or pharmacological,"Human disease entity, pharmaceutical compound or vertebrate behavioural paradigm"
+GO:0097413,Lewy body,exclude,medical or pharmacological,"Human disease entity, pharmaceutical compound or vertebrate behavioural paradigm"
+GO:0098583,learned vocalization behavior,exclude,medical or pharmacological,"Human disease entity, pharmaceutical compound or vertebrate behavioural paradigm"
+GO:1901557,response to fenofibrate,exclude,medical or pharmacological,"Human disease entity, pharmaceutical compound or vertebrate behavioural paradigm"
+GO:1904976,cellular response to bleomycin,exclude,medical or pharmacological,"Human disease entity, pharmaceutical compound or vertebrate behavioural paradigm"
+GO:1905841,response to oxidopamine,exclude,medical or pharmacological,"Human disease entity, pharmaceutical compound or vertebrate behavioural paradigm"
+GO:1905842,cellular response to oxidopamine,exclude,medical or pharmacological,"Human disease entity, pharmaceutical compound or vertebrate behavioural paradigm"
+GO:1905846,regulation of cellular response to oxidopamine,exclude,medical or pharmacological,"Human disease entity, pharmaceutical compound or vertebrate behavioural paradigm"
+GO:1905847,negative regulation of cellular response to oxidopamine,exclude,medical or pharmacological,"Human disease entity, pharmaceutical compound or vertebrate behavioural paradigm"
+GO:2001039,negative regulation of cellular response to drug,exclude,medical or pharmacological,"Human disease entity, pharmaceutical compound or vertebrate behavioural paradigm"
+GO:0044217,other organism part,exclude,non-informative,Non-informative term describing parts of another organism
+GO:0000805,X chromosome,exclude,sex chromosome,No XY sex-chromosome system is known in echinoderms
+GO:0002467,germinal center formation,exclude,vertebrate adaptive immunity,"Adaptive immune system (lymphocytes, immunoglobulins, MHC) is restricted to vertebrates"
+GO:0002495,antigen processing and presentation of peptide antigen via MHC class II,exclude,vertebrate adaptive immunity,"Adaptive immune system (lymphocytes, immunoglobulins, MHC) is restricted to vertebrates"
+GO:0002504,antigen processing and presentation of peptide or polysaccharide antigen via MHC class II,exclude,vertebrate adaptive immunity,"Adaptive immune system (lymphocytes, immunoglobulins, MHC) is restricted to vertebrates"
+GO:0002507,tolerance induction,exclude,vertebrate adaptive immunity,"Adaptive immune system (lymphocytes, immunoglobulins, MHC) is restricted to vertebrates"
+GO:0002508,central tolerance induction,exclude,vertebrate adaptive immunity,"Adaptive immune system (lymphocytes, immunoglobulins, MHC) is restricted to vertebrates"
+GO:0002510,central B cell tolerance induction,exclude,vertebrate adaptive immunity,"Adaptive immune system (lymphocytes, immunoglobulins, MHC) is restricted to vertebrates"
+GO:0002639,positive regulation of immunoglobulin production,exclude,vertebrate adaptive immunity,"Adaptive immune system (lymphocytes, immunoglobulins, MHC) is restricted to vertebrates"
+GO:0002646,regulation of central tolerance induction,exclude,vertebrate adaptive immunity,"Adaptive immune system (lymphocytes, immunoglobulins, MHC) is restricted to vertebrates"
+GO:0002648,positive regulation of central tolerance induction,exclude,vertebrate adaptive immunity,"Adaptive immune system (lymphocytes, immunoglobulins, MHC) is restricted to vertebrates"
+GO:0002895,regulation of central B cell tolerance induction,exclude,vertebrate adaptive immunity,"Adaptive immune system (lymphocytes, immunoglobulins, MHC) is restricted to vertebrates"
+GO:0002897,positive regulation of central B cell tolerance induction,exclude,vertebrate adaptive immunity,"Adaptive immune system (lymphocytes, immunoglobulins, MHC) is restricted to vertebrates"
+GO:0019886,antigen processing and presentation of exogenous peptide antigen via MHC class II,exclude,vertebrate adaptive immunity,"Adaptive immune system (lymphocytes, immunoglobulins, MHC) is restricted to vertebrates"
+GO:0023035,CD40 signaling pathway,exclude,vertebrate adaptive immunity,"Adaptive immune system (lymphocytes, immunoglobulins, MHC) is restricted to vertebrates"
+GO:0030369,obsolete ICAM-3 receptor activity,exclude,vertebrate adaptive immunity,"Adaptive immune system (lymphocytes, immunoglobulins, MHC) is restricted to vertebrates"
+GO:0033151,V(D)J recombination,exclude,vertebrate adaptive immunity,"Adaptive immune system (lymphocytes, immunoglobulins, MHC) is restricted to vertebrates"
+GO:0035631,CD40 receptor complex,exclude,vertebrate adaptive immunity,"Adaptive immune system (lymphocytes, immunoglobulins, MHC) is restricted to vertebrates"
+GO:0038095,Fc-epsilon receptor signaling pathway,exclude,vertebrate adaptive immunity,"Adaptive immune system (lymphocytes, immunoglobulins, MHC) is restricted to vertebrates"
+GO:0042088,T-helper 1 type immune response,exclude,vertebrate adaptive immunity,"Adaptive immune system (lymphocytes, immunoglobulins, MHC) is restricted to vertebrates"
+GO:0042092,type 2 immune response,exclude,vertebrate adaptive immunity,"Adaptive immune system (lymphocytes, immunoglobulins, MHC) is restricted to vertebrates"
+GO:0042605,peptide antigen binding,exclude,vertebrate adaptive immunity,"Adaptive immune system (lymphocytes, immunoglobulins, MHC) is restricted to vertebrates"
+GO:0045064,T-helper 2 cell differentiation,exclude,vertebrate adaptive immunity,"Adaptive immune system (lymphocytes, immunoglobulins, MHC) is restricted to vertebrates"
+GO:0045342,MHC class II biosynthetic process,exclude,vertebrate adaptive immunity,"Adaptive immune system (lymphocytes, immunoglobulins, MHC) is restricted to vertebrates"
+GO:0045346,regulation of MHC class II biosynthetic process,exclude,vertebrate adaptive immunity,"Adaptive immune system (lymphocytes, immunoglobulins, MHC) is restricted to vertebrates"
+GO:0046968,peptide antigen transport,exclude,vertebrate adaptive immunity,"Adaptive immune system (lymphocytes, immunoglobulins, MHC) is restricted to vertebrates"
+GO:0048534,hematopoietic or lymphoid organ development,exclude,vertebrate adaptive immunity,"Adaptive immune system (lymphocytes, immunoglobulins, MHC) is restricted to vertebrates"
+GO:0050852,T cell receptor signaling pathway,exclude,vertebrate adaptive immunity,"Adaptive immune system (lymphocytes, immunoglobulins, MHC) is restricted to vertebrates"
+GO:0002262,myeloid cell homeostasis,exclude,vertebrate blood cell type,Vertebrate leukocyte or blood cell type; echinoderm coelomocytes are not homologous cell types
+GO:0002268,follicular dendritic cell differentiation,exclude,vertebrate blood cell type,Vertebrate leukocyte or blood cell type; echinoderm coelomocytes are not homologous cell types
+GO:0002573,myeloid leukocyte differentiation,exclude,vertebrate blood cell type,Vertebrate leukocyte or blood cell type; echinoderm coelomocytes are not homologous cell types
+GO:0002762,negative regulation of myeloid leukocyte differentiation,exclude,vertebrate blood cell type,Vertebrate leukocyte or blood cell type; echinoderm coelomocytes are not homologous cell types
+GO:0010744,positive regulation of macrophage derived foam cell differentiation,exclude,vertebrate blood cell type,Vertebrate leukocyte or blood cell type; echinoderm coelomocytes are not homologous cell types
+GO:0030851,granulocyte differentiation,exclude,vertebrate blood cell type,Vertebrate leukocyte or blood cell type; echinoderm coelomocytes are not homologous cell types
+GO:0032604,granulocyte macrophage colony-stimulating factor production,exclude,vertebrate blood cell type,Vertebrate leukocyte or blood cell type; echinoderm coelomocytes are not homologous cell types
+GO:0032645,regulation of granulocyte macrophage colony-stimulating factor production,exclude,vertebrate blood cell type,Vertebrate leukocyte or blood cell type; echinoderm coelomocytes are not homologous cell types
+GO:0032725,positive regulation of granulocyte macrophage colony-stimulating factor production,exclude,vertebrate blood cell type,Vertebrate leukocyte or blood cell type; echinoderm coelomocytes are not homologous cell types
+GO:0034101,erythrocyte homeostasis,exclude,vertebrate blood cell type,Vertebrate leukocyte or blood cell type; echinoderm coelomocytes are not homologous cell types
+GO:0042119,neutrophil activation,exclude,vertebrate blood cell type,Vertebrate leukocyte or blood cell type; echinoderm coelomocytes are not homologous cell types
+GO:0045638,negative regulation of myeloid cell differentiation,exclude,vertebrate blood cell type,Vertebrate leukocyte or blood cell type; echinoderm coelomocytes are not homologous cell types
+GO:0045647,negative regulation of erythrocyte differentiation,exclude,vertebrate blood cell type,Vertebrate leukocyte or blood cell type; echinoderm coelomocytes are not homologous cell types
+GO:0045648,positive regulation of erythrocyte differentiation,exclude,vertebrate blood cell type,Vertebrate leukocyte or blood cell type; echinoderm coelomocytes are not homologous cell types
+GO:0045654,positive regulation of megakaryocyte differentiation,exclude,vertebrate blood cell type,Vertebrate leukocyte or blood cell type; echinoderm coelomocytes are not homologous cell types
+GO:0070820,tertiary granule,exclude,vertebrate blood cell type,Vertebrate leukocyte or blood cell type; echinoderm coelomocytes are not homologous cell types
+GO:0070821,tertiary granule membrane,exclude,vertebrate blood cell type,Vertebrate leukocyte or blood cell type; echinoderm coelomocytes are not homologous cell types
+GO:0071425,hematopoietic stem cell proliferation,exclude,vertebrate blood cell type,Vertebrate leukocyte or blood cell type; echinoderm coelomocytes are not homologous cell types
+GO:0097028,dendritic cell differentiation,exclude,vertebrate blood cell type,Vertebrate leukocyte or blood cell type; echinoderm coelomocytes are not homologous cell types
+GO:0101002,ficolin-1-rich granule,exclude,vertebrate blood cell type,Vertebrate leukocyte or blood cell type; echinoderm coelomocytes are not homologous cell types
+GO:0101003,ficolin-1-rich granule membrane,exclude,vertebrate blood cell type,Vertebrate leukocyte or blood cell type; echinoderm coelomocytes are not homologous cell types
+GO:1902105,regulation of leukocyte differentiation,exclude,vertebrate blood cell type,Vertebrate leukocyte or blood cell type; echinoderm coelomocytes are not homologous cell types
+GO:1902106,negative regulation of leukocyte differentiation,exclude,vertebrate blood cell type,Vertebrate leukocyte or blood cell type; echinoderm coelomocytes are not homologous cell types
+GO:1902107,positive regulation of leukocyte differentiation,exclude,vertebrate blood cell type,Vertebrate leukocyte or blood cell type; echinoderm coelomocytes are not homologous cell types
+GO:1903131,mononuclear cell differentiation,exclude,vertebrate blood cell type,Vertebrate leukocyte or blood cell type; echinoderm coelomocytes are not homologous cell types
+GO:1904813,ficolin-1-rich granule lumen,exclude,vertebrate blood cell type,Vertebrate leukocyte or blood cell type; echinoderm coelomocytes are not homologous cell types
+GO:1905522,negative regulation of macrophage migration,exclude,vertebrate blood cell type,Vertebrate leukocyte or blood cell type; echinoderm coelomocytes are not homologous cell types
+GO:0015052,beta3-adrenergic receptor activity,exclude,vertebrate hormone or receptor,"Vertebrate hormone, vitamin D endocrine system or receptor subtype without echinoderm orthologues"
+GO:0030343,vitamin D 25-hydroxylase activity,exclude,vertebrate hormone or receptor,"Vertebrate hormone, vitamin D endocrine system or receptor subtype without echinoderm orthologues"
+GO:0031635,adenylate cyclase-inhibiting opioid receptor signaling pathway,exclude,vertebrate hormone or receptor,"Vertebrate hormone, vitamin D endocrine system or receptor subtype without echinoderm orthologues"
+GO:0031686,A1 adenosine receptor binding,exclude,vertebrate hormone or receptor,"Vertebrate hormone, vitamin D endocrine system or receptor subtype without echinoderm orthologues"
+GO:0031960,response to corticosteroid,exclude,vertebrate hormone or receptor,"Vertebrate hormone, vitamin D endocrine system or receptor subtype without echinoderm orthologues"
+GO:0032276,regulation of gonadotropin secretion,exclude,vertebrate hormone or receptor,"Vertebrate hormone, vitamin D endocrine system or receptor subtype without echinoderm orthologues"
+GO:0032354,response to follicle-stimulating hormone,exclude,vertebrate hormone or receptor,"Vertebrate hormone, vitamin D endocrine system or receptor subtype without echinoderm orthologues"
+GO:0036378,obsolete calcitriol biosynthetic process from calciol,exclude,vertebrate hormone or receptor,"Vertebrate hormone, vitamin D endocrine system or receptor subtype without echinoderm orthologues"
+GO:0038027,apolipoprotein A-I-mediated signaling pathway,exclude,vertebrate hormone or receptor,"Vertebrate hormone, vitamin D endocrine system or receptor subtype without echinoderm orthologues"
+GO:0038161,prolactin signaling pathway,exclude,vertebrate hormone or receptor,"Vertebrate hormone, vitamin D endocrine system or receptor subtype without echinoderm orthologues"
+GO:0042309,homoiothermy,exclude,vertebrate hormone or receptor,"Vertebrate hormone, vitamin D endocrine system or receptor subtype without echinoderm orthologues"
+GO:0042359,vitamin D metabolic process,exclude,vertebrate hormone or receptor,"Vertebrate hormone, vitamin D endocrine system or receptor subtype without echinoderm orthologues"
+GO:0042368,vitamin D biosynthetic process,exclude,vertebrate hormone or receptor,"Vertebrate hormone, vitamin D endocrine system or receptor subtype without echinoderm orthologues"
+GO:0042700,luteinizing hormone signaling pathway,exclude,vertebrate hormone or receptor,"Vertebrate hormone, vitamin D endocrine system or receptor subtype without echinoderm orthologues"
+GO:0051384,response to glucocorticoid,exclude,vertebrate hormone or receptor,"Vertebrate hormone, vitamin D endocrine system or receptor subtype without echinoderm orthologues"
+GO:0051385,response to mineralocorticoid,exclude,vertebrate hormone or receptor,"Vertebrate hormone, vitamin D endocrine system or receptor subtype without echinoderm orthologues"
+GO:0070576,vitamin D 24-hydroxylase activity,exclude,vertebrate hormone or receptor,"Vertebrate hormone, vitamin D endocrine system or receptor subtype without echinoderm orthologues"
+GO:0070640,vitamin D3 metabolic process,exclude,vertebrate hormone or receptor,"Vertebrate hormone, vitamin D endocrine system or receptor subtype without echinoderm orthologues"
+GO:0070643,obsolete vitamin D 25-hydroxylase activity,exclude,vertebrate hormone or receptor,"Vertebrate hormone, vitamin D endocrine system or receptor subtype without echinoderm orthologues"
+GO:0071373,cellular response to luteinizing hormone stimulus,exclude,vertebrate hormone or receptor,"Vertebrate hormone, vitamin D endocrine system or receptor subtype without echinoderm orthologues"
+GO:1900170,obsolete negative regulation of glucocorticoid mediated signaling pathway,exclude,vertebrate hormone or receptor,"Vertebrate hormone, vitamin D endocrine system or receptor subtype without echinoderm orthologues"
+GO:1900729,regulation of adenylate cyclase-inhibiting opioid receptor signaling pathway,exclude,vertebrate hormone or receptor,"Vertebrate hormone, vitamin D endocrine system or receptor subtype without echinoderm orthologues"
+GO:1900731,positive regulation of adenylate cyclase-inhibiting opioid receptor signaling pathway,exclude,vertebrate hormone or receptor,"Vertebrate hormone, vitamin D endocrine system or receptor subtype without echinoderm orthologues"
+GO:1902211,regulation of prolactin signaling pathway,exclude,vertebrate hormone or receptor,"Vertebrate hormone, vitamin D endocrine system or receptor subtype without echinoderm orthologues"
+GO:1902213,positive regulation of prolactin signaling pathway,exclude,vertebrate hormone or receptor,"Vertebrate hormone, vitamin D endocrine system or receptor subtype without echinoderm orthologues"
+GO:1902613,negative regulation of anti-Mullerian hormone signaling pathway,exclude,vertebrate hormone or receptor,"Vertebrate hormone, vitamin D endocrine system or receptor subtype without echinoderm orthologues"
+GO:1905225,response to thyrotropin-releasing hormone,exclude,vertebrate hormone or receptor,"Vertebrate hormone, vitamin D endocrine system or receptor subtype without echinoderm orthologues"
+GO:1905229,cellular response to thyrotropin-releasing hormone,exclude,vertebrate hormone or receptor,"Vertebrate hormone, vitamin D endocrine system or receptor subtype without echinoderm orthologues"
+GO:2000474,regulation of opioid receptor signaling pathway,exclude,vertebrate hormone or receptor,"Vertebrate hormone, vitamin D endocrine system or receptor subtype without echinoderm orthologues"
+GO:2000476,positive regulation of opioid receptor signaling pathway,exclude,vertebrate hormone or receptor,"Vertebrate hormone, vitamin D endocrine system or receptor subtype without echinoderm orthologues"
+GO:0001970,positive regulation of activation of membrane attack complex,exclude,vertebrate immune signalling molecule,"Vertebrate-specific cytokine, receptor or complement component without orthologues in echinoderms"
+GO:0005579,membrane attack complex,exclude,vertebrate immune signalling molecule,"Vertebrate-specific cytokine, receptor or complement component without orthologues in echinoderms"
+GO:0008009,chemokine activity,exclude,vertebrate immune signalling molecule,"Vertebrate-specific cytokine, receptor or complement component without orthologues in echinoderms"
+GO:0019966,interleukin-1 binding,exclude,vertebrate immune signalling molecule,"Vertebrate-specific cytokine, receptor or complement component without orthologues in echinoderms"
+GO:0031714,C5a anaphylatoxin chemotactic receptor binding,exclude,vertebrate immune signalling molecule,"Vertebrate-specific cytokine, receptor or complement component without orthologues in echinoderms"
+GO:0031715,C5L2 anaphylatoxin chemotactic receptor binding,exclude,vertebrate immune signalling molecule,"Vertebrate-specific cytokine, receptor or complement component without orthologues in echinoderms"
+GO:0032480,negative regulation of type I interferon production,exclude,vertebrate immune signalling molecule,"Vertebrate-specific cytokine, receptor or complement component without orthologues in echinoderms"
+GO:0032611,interleukin-1 beta production,exclude,vertebrate immune signalling molecule,"Vertebrate-specific cytokine, receptor or complement component without orthologues in echinoderms"
+GO:0032612,interleukin-1 production,exclude,vertebrate immune signalling molecule,"Vertebrate-specific cytokine, receptor or complement component without orthologues in echinoderms"
+GO:0032613,interleukin-10 production,exclude,vertebrate immune signalling molecule,"Vertebrate-specific cytokine, receptor or complement component without orthologues in echinoderms"
+GO:0032615,interleukin-12 production,exclude,vertebrate immune signalling molecule,"Vertebrate-specific cytokine, receptor or complement component without orthologues in echinoderms"
+GO:0032616,interleukin-13 production,exclude,vertebrate immune signalling molecule,"Vertebrate-specific cytokine, receptor or complement component without orthologues in echinoderms"
+GO:0032634,interleukin-5 production,exclude,vertebrate immune signalling molecule,"Vertebrate-specific cytokine, receptor or complement component without orthologues in echinoderms"
+GO:0032648,regulation of interferon-beta production,exclude,vertebrate immune signalling molecule,"Vertebrate-specific cytokine, receptor or complement component without orthologues in echinoderms"
+GO:0032649,regulation of type II interferon production,exclude,vertebrate immune signalling molecule,"Vertebrate-specific cytokine, receptor or complement component without orthologues in echinoderms"
+GO:0032651,regulation of interleukin-1 beta production,exclude,vertebrate immune signalling molecule,"Vertebrate-specific cytokine, receptor or complement component without orthologues in echinoderms"
+GO:0032652,regulation of interleukin-1 production,exclude,vertebrate immune signalling molecule,"Vertebrate-specific cytokine, receptor or complement component without orthologues in echinoderms"
+GO:0032653,regulation of interleukin-10 production,exclude,vertebrate immune signalling molecule,"Vertebrate-specific cytokine, receptor or complement component without orthologues in echinoderms"
+GO:0032655,regulation of interleukin-12 production,exclude,vertebrate immune signalling molecule,"Vertebrate-specific cytokine, receptor or complement component without orthologues in echinoderms"
+GO:0032656,regulation of interleukin-13 production,exclude,vertebrate immune signalling molecule,"Vertebrate-specific cytokine, receptor or complement component without orthologues in echinoderms"
+GO:0032674,regulation of interleukin-5 production,exclude,vertebrate immune signalling molecule,"Vertebrate-specific cytokine, receptor or complement component without orthologues in echinoderms"
+GO:0032675,regulation of interleukin-6 production,exclude,vertebrate immune signalling molecule,"Vertebrate-specific cytokine, receptor or complement component without orthologues in echinoderms"
+GO:0032677,regulation of interleukin-8 production,exclude,vertebrate immune signalling molecule,"Vertebrate-specific cytokine, receptor or complement component without orthologues in echinoderms"
+GO:0032689,negative regulation of type II interferon production,exclude,vertebrate immune signalling molecule,"Vertebrate-specific cytokine, receptor or complement component without orthologues in echinoderms"
+GO:0032696,negative regulation of interleukin-13 production,exclude,vertebrate immune signalling molecule,"Vertebrate-specific cytokine, receptor or complement component without orthologues in echinoderms"
+GO:0032714,negative regulation of interleukin-5 production,exclude,vertebrate immune signalling molecule,"Vertebrate-specific cytokine, receptor or complement component without orthologues in echinoderms"
+GO:0032717,negative regulation of interleukin-8 production,exclude,vertebrate immune signalling molecule,"Vertebrate-specific cytokine, receptor or complement component without orthologues in echinoderms"
+GO:0032722,positive regulation of chemokine production,exclude,vertebrate immune signalling molecule,"Vertebrate-specific cytokine, receptor or complement component without orthologues in echinoderms"
+GO:0032727,positive regulation of interferon-alpha production,exclude,vertebrate immune signalling molecule,"Vertebrate-specific cytokine, receptor or complement component without orthologues in echinoderms"
+GO:0032728,positive regulation of interferon-beta production,exclude,vertebrate immune signalling molecule,"Vertebrate-specific cytokine, receptor or complement component without orthologues in echinoderms"
+GO:0032729,positive regulation of type II interferon production,exclude,vertebrate immune signalling molecule,"Vertebrate-specific cytokine, receptor or complement component without orthologues in echinoderms"
+GO:0032731,positive regulation of interleukin-1 beta production,exclude,vertebrate immune signalling molecule,"Vertebrate-specific cytokine, receptor or complement component without orthologues in echinoderms"
+GO:0032732,positive regulation of interleukin-1 production,exclude,vertebrate immune signalling molecule,"Vertebrate-specific cytokine, receptor or complement component without orthologues in echinoderms"
+GO:0032733,positive regulation of interleukin-10 production,exclude,vertebrate immune signalling molecule,"Vertebrate-specific cytokine, receptor or complement component without orthologues in echinoderms"
+GO:0032735,positive regulation of interleukin-12 production,exclude,vertebrate immune signalling molecule,"Vertebrate-specific cytokine, receptor or complement component without orthologues in echinoderms"
+GO:0032743,positive regulation of interleukin-2 production,exclude,vertebrate immune signalling molecule,"Vertebrate-specific cytokine, receptor or complement component without orthologues in echinoderms"
+GO:0032755,positive regulation of interleukin-6 production,exclude,vertebrate immune signalling molecule,"Vertebrate-specific cytokine, receptor or complement component without orthologues in echinoderms"
+GO:0032757,positive regulation of interleukin-8 production,exclude,vertebrate immune signalling molecule,"Vertebrate-specific cytokine, receptor or complement component without orthologues in echinoderms"
+GO:0034134,toll-like receptor 2 signaling pathway,exclude,vertebrate immune signalling molecule,"Vertebrate-specific cytokine, receptor or complement component without orthologues in echinoderms"
+GO:0034138,toll-like receptor 3 signaling pathway,exclude,vertebrate immune signalling molecule,"Vertebrate-specific cytokine, receptor or complement component without orthologues in echinoderms"
+GO:0034142,toll-like receptor 4 signaling pathway,exclude,vertebrate immune signalling molecule,"Vertebrate-specific cytokine, receptor or complement component without orthologues in echinoderms"
+GO:0034155,regulation of toll-like receptor 7 signaling pathway,exclude,vertebrate immune signalling molecule,"Vertebrate-specific cytokine, receptor or complement component without orthologues in echinoderms"
+GO:0034157,positive regulation of toll-like receptor 7 signaling pathway,exclude,vertebrate immune signalling molecule,"Vertebrate-specific cytokine, receptor or complement component without orthologues in echinoderms"
+GO:0034162,toll-like receptor 9 signaling pathway,exclude,vertebrate immune signalling molecule,"Vertebrate-specific cytokine, receptor or complement component without orthologues in echinoderms"
+GO:0034165,positive regulation of toll-like receptor 9 signaling pathway,exclude,vertebrate immune signalling molecule,"Vertebrate-specific cytokine, receptor or complement component without orthologues in echinoderms"
+GO:0034341,response to type II interferon,exclude,vertebrate immune signalling molecule,"Vertebrate-specific cytokine, receptor or complement component without orthologues in echinoderms"
+GO:0034344,regulation of type III interferon production,exclude,vertebrate immune signalling molecule,"Vertebrate-specific cytokine, receptor or complement component without orthologues in echinoderms"
+GO:0050786,RAGE receptor binding,exclude,vertebrate immune signalling molecule,"Vertebrate-specific cytokine, receptor or complement component without orthologues in echinoderms"
+GO:0060333,type II interferon-mediated signaling pathway,exclude,vertebrate immune signalling molecule,"Vertebrate-specific cytokine, receptor or complement component without orthologues in echinoderms"
+GO:0060336,negative regulation of type II interferon-mediated signaling pathway,exclude,vertebrate immune signalling molecule,"Vertebrate-specific cytokine, receptor or complement component without orthologues in echinoderms"
+GO:0060337,type I interferon-mediated signaling pathway,exclude,vertebrate immune signalling molecule,"Vertebrate-specific cytokine, receptor or complement component without orthologues in echinoderms"
+GO:0070100,negative regulation of chemokine-mediated signaling pathway,exclude,vertebrate immune signalling molecule,"Vertebrate-specific cytokine, receptor or complement component without orthologues in echinoderms"
+GO:0070498,interleukin-1-mediated signaling pathway,exclude,vertebrate immune signalling molecule,"Vertebrate-specific cytokine, receptor or complement component without orthologues in echinoderms"
+GO:0070670,response to interleukin-4,exclude,vertebrate immune signalling molecule,"Vertebrate-specific cytokine, receptor or complement component without orthologues in echinoderms"
+GO:0071346,cellular response to type II interferon,exclude,vertebrate immune signalling molecule,"Vertebrate-specific cytokine, receptor or complement component without orthologues in echinoderms"
+GO:0071353,cellular response to interleukin-4,exclude,vertebrate immune signalling molecule,"Vertebrate-specific cytokine, receptor or complement component without orthologues in echinoderms"
+GO:0098758,response to interleukin-8,exclude,vertebrate immune signalling molecule,"Vertebrate-specific cytokine, receptor or complement component without orthologues in echinoderms"
+GO:0098759,cellular response to interleukin-8,exclude,vertebrate immune signalling molecule,"Vertebrate-specific cytokine, receptor or complement component without orthologues in echinoderms"
+GO:1902216,positive regulation of interleukin-4-mediated signaling pathway,exclude,vertebrate immune signalling molecule,"Vertebrate-specific cytokine, receptor or complement component without orthologues in echinoderms"
+GO:1990823,response to leukemia inhibitory factor,exclude,vertebrate immune signalling molecule,"Vertebrate-specific cytokine, receptor or complement component without orthologues in echinoderms"
+GO:1990830,cellular response to leukemia inhibitory factor,exclude,vertebrate immune signalling molecule,"Vertebrate-specific cytokine, receptor or complement component without orthologues in echinoderms"
+GO:0001755,neural crest cell migration,exclude,vertebrate nervous system or body plan,"Vertebrate central nervous system region, embryonic structure or glial cell type"
+GO:0021512,spinal cord anterior/posterior patterning,exclude,vertebrate nervous system or body plan,"Vertebrate central nervous system region, embryonic structure or glial cell type"
+GO:0021517,ventral spinal cord development,exclude,vertebrate nervous system or body plan,"Vertebrate central nervous system region, embryonic structure or glial cell type"
+GO:0021520,spinal cord motor neuron cell fate specification,exclude,vertebrate nervous system or body plan,"Vertebrate central nervous system region, embryonic structure or glial cell type"
+GO:0021521,ventral spinal cord interneuron specification,exclude,vertebrate nervous system or body plan,"Vertebrate central nervous system region, embryonic structure or glial cell type"
+GO:0021526,medial motor column neuron differentiation,exclude,vertebrate nervous system or body plan,"Vertebrate central nervous system region, embryonic structure or glial cell type"
+GO:0021536,diencephalon development,exclude,vertebrate nervous system or body plan,"Vertebrate central nervous system region, embryonic structure or glial cell type"
+GO:0021542,dentate gyrus development,exclude,vertebrate nervous system or body plan,"Vertebrate central nervous system region, embryonic structure or glial cell type"
+GO:0021559,trigeminal nerve development,exclude,vertebrate nervous system or body plan,"Vertebrate central nervous system region, embryonic structure or glial cell type"
+GO:0021577,hindbrain structural organization,exclude,vertebrate nervous system or body plan,"Vertebrate central nervous system region, embryonic structure or glial cell type"
+GO:0021579,medulla oblongata morphogenesis,exclude,vertebrate nervous system or body plan,"Vertebrate central nervous system region, embryonic structure or glial cell type"
+GO:0021589,cerebellum structural organization,exclude,vertebrate nervous system or body plan,"Vertebrate central nervous system region, embryonic structure or glial cell type"
+GO:0021661,rhombomere 4 morphogenesis,exclude,vertebrate nervous system or body plan,"Vertebrate central nervous system region, embryonic structure or glial cell type"
+GO:0021797,forebrain anterior/posterior pattern specification,exclude,vertebrate nervous system or body plan,"Vertebrate central nervous system region, embryonic structure or glial cell type"
+GO:0021800,cerebral cortex tangential migration,exclude,vertebrate nervous system or body plan,"Vertebrate central nervous system region, embryonic structure or glial cell type"
+GO:0021854,hypothalamus development,exclude,vertebrate nervous system or body plan,"Vertebrate central nervous system region, embryonic structure or glial cell type"
+GO:0021871,forebrain regionalization,exclude,vertebrate nervous system or body plan,"Vertebrate central nervous system region, embryonic structure or glial cell type"
+GO:0030901,midbrain development,exclude,vertebrate nervous system or body plan,"Vertebrate central nervous system region, embryonic structure or glial cell type"
+GO:0030903,notochord development,exclude,vertebrate nervous system or body plan,"Vertebrate central nervous system region, embryonic structure or glial cell type"
+GO:0031642,negative regulation of myelination,exclude,vertebrate nervous system or body plan,"Vertebrate central nervous system region, embryonic structure or glial cell type"
+GO:0035115,embryonic forelimb morphogenesis,exclude,vertebrate nervous system or body plan,"Vertebrate central nervous system region, embryonic structure or glial cell type"
+GO:0035137,hindlimb morphogenesis,exclude,vertebrate nervous system or body plan,"Vertebrate central nervous system region, embryonic structure or glial cell type"
+GO:0035462,determination of left/right asymmetry in diencephalon,exclude,vertebrate nervous system or body plan,"Vertebrate central nervous system region, embryonic structure or glial cell type"
+GO:0036032,neural crest cell delamination,exclude,vertebrate nervous system or body plan,"Vertebrate central nervous system region, embryonic structure or glial cell type"
+GO:0043209,myelin sheath,exclude,vertebrate nervous system or body plan,"Vertebrate central nervous system region, embryonic structure or glial cell type"
+GO:0060034,notochord cell differentiation,exclude,vertebrate nervous system or body plan,"Vertebrate central nervous system region, embryonic structure or glial cell type"
+GO:0060174,limb bud formation,exclude,vertebrate nervous system or body plan,"Vertebrate central nervous system region, embryonic structure or glial cell type"
+GO:0060579,ventral spinal cord interneuron fate commitment,exclude,vertebrate nervous system or body plan,"Vertebrate central nervous system region, embryonic structure or glial cell type"
+GO:0061053,somite development,exclude,vertebrate nervous system or body plan,"Vertebrate central nervous system region, embryonic structure or glial cell type"
+GO:0061055,myotome development,exclude,vertebrate nervous system or body plan,"Vertebrate central nervous system region, embryonic structure or glial cell type"
+GO:0061056,sclerotome development,exclude,vertebrate nervous system or body plan,"Vertebrate central nervous system region, embryonic structure or glial cell type"
+GO:0061189,positive regulation of sclerotome development,exclude,vertebrate nervous system or body plan,"Vertebrate central nervous system region, embryonic structure or glial cell type"
+GO:0061190,regulation of sclerotome development,exclude,vertebrate nervous system or body plan,"Vertebrate central nervous system region, embryonic structure or glial cell type"
+GO:0061551,trigeminal ganglion development,exclude,vertebrate nervous system or body plan,"Vertebrate central nervous system region, embryonic structure or glial cell type"
+GO:0070447,positive regulation of oligodendrocyte progenitor proliferation,exclude,vertebrate nervous system or body plan,"Vertebrate central nervous system region, embryonic structure or glial cell type"
+GO:0097252,oligodendrocyte apoptotic process,exclude,vertebrate nervous system or body plan,"Vertebrate central nervous system region, embryonic structure or glial cell type"
+GO:0097449,astrocyte projection,exclude,vertebrate nervous system or body plan,"Vertebrate central nervous system region, embryonic structure or glial cell type"
+GO:0097476,spinal cord motor neuron migration,exclude,vertebrate nervous system or body plan,"Vertebrate central nervous system region, embryonic structure or glial cell type"
+GO:0005927,muscle tendon junction,exclude,vertebrate or nematode muscle structure,Muscle structure or cell type defined for vertebrate skeletal muscle (or nematode body-wall muscle)
+GO:0007519,skeletal muscle tissue development,exclude,vertebrate or nematode muscle structure,Muscle structure or cell type defined for vertebrate skeletal muscle (or nematode body-wall muscle)
+GO:0007520,myoblast fusion,exclude,vertebrate or nematode muscle structure,Muscle structure or cell type defined for vertebrate skeletal muscle (or nematode body-wall muscle)
+GO:0010830,regulation of myotube differentiation,exclude,vertebrate or nematode muscle structure,Muscle structure or cell type defined for vertebrate skeletal muscle (or nematode body-wall muscle)
+GO:0014732,skeletal muscle atrophy,exclude,vertebrate or nematode muscle structure,Muscle structure or cell type defined for vertebrate skeletal muscle (or nematode body-wall muscle)
+GO:0030241,skeletal muscle myosin thick filament assembly,exclude,vertebrate or nematode muscle structure,Muscle structure or cell type defined for vertebrate skeletal muscle (or nematode body-wall muscle)
+GO:0035886,vascular associated smooth muscle cell differentiation,exclude,vertebrate or nematode muscle structure,Muscle structure or cell type defined for vertebrate skeletal muscle (or nematode body-wall muscle)
+GO:0035914,skeletal muscle cell differentiation,exclude,vertebrate or nematode muscle structure,Muscle structure or cell type defined for vertebrate skeletal muscle (or nematode body-wall muscle)
+GO:0048642,negative regulation of skeletal muscle tissue development,exclude,vertebrate or nematode muscle structure,Muscle structure or cell type defined for vertebrate skeletal muscle (or nematode body-wall muscle)
+GO:0055120,striated muscle dense body,exclude,vertebrate or nematode muscle structure,Muscle structure or cell type defined for vertebrate skeletal muscle (or nematode body-wall muscle)
+GO:0060538,skeletal muscle organ development,exclude,vertebrate or nematode muscle structure,Muscle structure or cell type defined for vertebrate skeletal muscle (or nematode body-wall muscle)
+GO:0098528,skeletal muscle fiber differentiation,exclude,vertebrate or nematode muscle structure,Muscle structure or cell type defined for vertebrate skeletal muscle (or nematode body-wall muscle)
+GO:1901739,regulation of myoblast fusion,exclude,vertebrate or nematode muscle structure,Muscle structure or cell type defined for vertebrate skeletal muscle (or nematode body-wall muscle)
+GO:1902723,negative regulation of skeletal muscle satellite cell proliferation,exclude,vertebrate or nematode muscle structure,Muscle structure or cell type defined for vertebrate skeletal muscle (or nematode body-wall muscle)
+GO:1902725,negative regulation of satellite cell differentiation,exclude,vertebrate or nematode muscle structure,Muscle structure or cell type defined for vertebrate skeletal muscle (or nematode body-wall muscle)
+GO:1905064,negative regulation of vascular associated smooth muscle cell differentiation,exclude,vertebrate or nematode muscle structure,Muscle structure or cell type defined for vertebrate skeletal muscle (or nematode body-wall muscle)
+GO:1905460,negative regulation of vascular associated smooth muscle cell apoptotic process,exclude,vertebrate or nematode muscle structure,Muscle structure or cell type defined for vertebrate skeletal muscle (or nematode body-wall muscle)
+GO:1905931,obsolete negative regulation of vascular associated smooth muscle cell differentiation involved in phenotypic switching,exclude,vertebrate or nematode muscle structure,Muscle structure or cell type defined for vertebrate skeletal muscle (or nematode body-wall muscle)
+GO:0001554,luteolysis,exclude,vertebrate organ or cell type,"Organ, gland or cell type found only in vertebrates (or tetrapods)"
+GO:0001889,liver development,exclude,vertebrate organ or cell type,"Organ, gland or cell type found only in vertebrates (or tetrapods)"
+GO:0003323,type B pancreatic cell development,exclude,vertebrate organ or cell type,"Organ, gland or cell type found only in vertebrates (or tetrapods)"
+GO:0003334,keratinocyte development,exclude,vertebrate organ or cell type,"Organ, gland or cell type found only in vertebrates (or tetrapods)"
+GO:0015125,bile acid transmembrane transporter activity,exclude,vertebrate organ or cell type,"Organ, gland or cell type found only in vertebrates (or tetrapods)"
+GO:0015126,canalicular bile acid transmembrane transporter activity,exclude,vertebrate organ or cell type,"Organ, gland or cell type found only in vertebrates (or tetrapods)"
+GO:0015432,ABC-type bile acid transporter activity,exclude,vertebrate organ or cell type,"Organ, gland or cell type found only in vertebrates (or tetrapods)"
+GO:0015721,bile acid and bile salt transport,exclude,vertebrate organ or cell type,"Organ, gland or cell type found only in vertebrates (or tetrapods)"
+GO:0015722,canalicular bile acid transport,exclude,vertebrate organ or cell type,"Organ, gland or cell type found only in vertebrates (or tetrapods)"
+GO:0030325,adrenal gland development,exclude,vertebrate organ or cell type,"Organ, gland or cell type found only in vertebrates (or tetrapods)"
+GO:0031018,endocrine pancreas development,exclude,vertebrate organ or cell type,"Organ, gland or cell type found only in vertebrates (or tetrapods)"
+GO:0032782,bile acid secretion,exclude,vertebrate organ or cell type,"Organ, gland or cell type found only in vertebrates (or tetrapods)"
+GO:0038194,thyroid-stimulating hormone signaling pathway,exclude,vertebrate organ or cell type,"Organ, gland or cell type found only in vertebrates (or tetrapods)"
+GO:0042470,melanosome,exclude,vertebrate organ or cell type,"Organ, gland or cell type found only in vertebrates (or tetrapods)"
+GO:0042583,chromaffin granule,exclude,vertebrate organ or cell type,"Organ, gland or cell type found only in vertebrates (or tetrapods)"
+GO:0043584,nose development,exclude,vertebrate organ or cell type,"Organ, gland or cell type found only in vertebrates (or tetrapods)"
+GO:0044342,type B pancreatic cell proliferation,exclude,vertebrate organ or cell type,"Organ, gland or cell type found only in vertebrates (or tetrapods)"
+GO:0044345,stromal-epithelial cell signaling involved in prostate gland development,exclude,vertebrate organ or cell type,"Organ, gland or cell type found only in vertebrates (or tetrapods)"
+GO:0045600,positive regulation of fat cell differentiation,exclude,vertebrate organ or cell type,"Organ, gland or cell type found only in vertebrates (or tetrapods)"
+GO:0045636,positive regulation of melanocyte differentiation,exclude,vertebrate organ or cell type,"Organ, gland or cell type found only in vertebrates (or tetrapods)"
+GO:0046581,intercellular canaliculus,exclude,vertebrate organ or cell type,"Organ, gland or cell type found only in vertebrates (or tetrapods)"
+GO:0048794,swim bladder development,exclude,vertebrate organ or cell type,"Organ, gland or cell type found only in vertebrates (or tetrapods)"
+GO:0050873,brown fat cell differentiation,exclude,vertebrate organ or cell type,"Organ, gland or cell type found only in vertebrates (or tetrapods)"
+GO:0060138,fetal process involved in parturition,exclude,vertebrate organ or cell type,"Organ, gland or cell type found only in vertebrates (or tetrapods)"
+GO:0060425,lung morphogenesis,exclude,vertebrate organ or cell type,"Organ, gland or cell type found only in vertebrates (or tetrapods)"
+GO:0060438,trachea development,exclude,vertebrate organ or cell type,"Organ, gland or cell type found only in vertebrates (or tetrapods)"
+GO:0060439,trachea morphogenesis,exclude,vertebrate organ or cell type,"Organ, gland or cell type found only in vertebrates (or tetrapods)"
+GO:0060441,epithelial tube branching involved in lung morphogenesis,exclude,vertebrate organ or cell type,"Organ, gland or cell type found only in vertebrates (or tetrapods)"
+GO:0060442,branching involved in prostate gland morphogenesis,exclude,vertebrate organ or cell type,"Organ, gland or cell type found only in vertebrates (or tetrapods)"
+GO:0060458,right lung development,exclude,vertebrate organ or cell type,"Organ, gland or cell type found only in vertebrates (or tetrapods)"
+GO:0060459,left lung development,exclude,vertebrate organ or cell type,"Organ, gland or cell type found only in vertebrates (or tetrapods)"
+GO:0060460,left lung morphogenesis,exclude,vertebrate organ or cell type,"Organ, gland or cell type found only in vertebrates (or tetrapods)"
+GO:0060461,right lung morphogenesis,exclude,vertebrate organ or cell type,"Organ, gland or cell type found only in vertebrates (or tetrapods)"
+GO:0060463,lung lobe morphogenesis,exclude,vertebrate organ or cell type,"Organ, gland or cell type found only in vertebrates (or tetrapods)"
+GO:0060480,lung goblet cell differentiation,exclude,vertebrate organ or cell type,"Organ, gland or cell type found only in vertebrates (or tetrapods)"
+GO:0060516,primary prostatic bud elongation,exclude,vertebrate organ or cell type,"Organ, gland or cell type found only in vertebrates (or tetrapods)"
+GO:0060517,epithelial cell proliferation involved in prostatic bud elongation,exclude,vertebrate organ or cell type,"Organ, gland or cell type found only in vertebrates (or tetrapods)"
+GO:0060612,adipose tissue development,exclude,vertebrate organ or cell type,"Organ, gland or cell type found only in vertebrates (or tetrapods)"
+GO:0060717,chorion development,exclude,vertebrate organ or cell type,"Organ, gland or cell type found only in vertebrates (or tetrapods)"
+GO:0060718,chorionic trophoblast cell differentiation,exclude,vertebrate organ or cell type,"Organ, gland or cell type found only in vertebrates (or tetrapods)"
+GO:0060781,obsolete mesenchymal cell proliferation involved in prostate gland development,exclude,vertebrate organ or cell type,"Organ, gland or cell type found only in vertebrates (or tetrapods)"
+GO:0060782,obsolete regulation of mesenchymal cell proliferation involved in prostate gland development,exclude,vertebrate organ or cell type,"Organ, gland or cell type found only in vertebrates (or tetrapods)"
+GO:0060783,mesenchymal smoothened signaling pathway involved in prostate gland development,exclude,vertebrate organ or cell type,"Organ, gland or cell type found only in vertebrates (or tetrapods)"
+GO:0061008,hepaticobiliary system development,exclude,vertebrate organ or cell type,"Organ, gland or cell type found only in vertebrates (or tetrapods)"
+GO:0061011,hepatic duct development,exclude,vertebrate organ or cell type,"Organ, gland or cell type found only in vertebrates (or tetrapods)"
+GO:0061017,hepatoblast differentiation,exclude,vertebrate organ or cell type,"Organ, gland or cell type found only in vertebrates (or tetrapods)"
+GO:0061046,regulation of branching involved in lung morphogenesis,exclude,vertebrate organ or cell type,"Organ, gland or cell type found only in vertebrates (or tetrapods)"
+GO:0061153,trachea gland development,exclude,vertebrate organ or cell type,"Organ, gland or cell type found only in vertebrates (or tetrapods)"
+GO:0061364,apoptotic process involved in luteolysis,exclude,vertebrate organ or cell type,"Organ, gland or cell type found only in vertebrates (or tetrapods)"
+GO:0061436,establishment of skin barrier,exclude,vertebrate organ or cell type,"Organ, gland or cell type found only in vertebrates (or tetrapods)"
+GO:0061469,regulation of type B pancreatic cell proliferation,exclude,vertebrate organ or cell type,"Organ, gland or cell type found only in vertebrates (or tetrapods)"
+GO:0070367,negative regulation of hepatocyte differentiation,exclude,vertebrate organ or cell type,"Organ, gland or cell type found only in vertebrates (or tetrapods)"
+GO:0070858,negative regulation of bile acid biosynthetic process,exclude,vertebrate organ or cell type,"Organ, gland or cell type found only in vertebrates (or tetrapods)"
+GO:0071336,regulation of hair follicle cell proliferation,exclude,vertebrate organ or cell type,"Organ, gland or cell type found only in vertebrates (or tetrapods)"
+GO:0071338,positive regulation of hair follicle cell proliferation,exclude,vertebrate organ or cell type,"Organ, gland or cell type found only in vertebrates (or tetrapods)"
+GO:0072520,seminiferous tubule development,exclude,vertebrate organ or cell type,"Organ, gland or cell type found only in vertebrates (or tetrapods)"
+GO:0072574,hepatocyte proliferation,exclude,vertebrate organ or cell type,"Organ, gland or cell type found only in vertebrates (or tetrapods)"
+GO:0072575,obsolete epithelial cell proliferation involved in liver morphogenesis,exclude,vertebrate organ or cell type,"Organ, gland or cell type found only in vertebrates (or tetrapods)"
+GO:0072576,liver morphogenesis,exclude,vertebrate organ or cell type,"Organ, gland or cell type found only in vertebrates (or tetrapods)"
+GO:0097360,chorionic trophoblast cell proliferation,exclude,vertebrate organ or cell type,"Organ, gland or cell type found only in vertebrates (or tetrapods)"
+GO:0097368,establishment of Sertoli cell barrier,exclude,vertebrate organ or cell type,"Organ, gland or cell type found only in vertebrates (or tetrapods)"
+GO:0097421,liver regeneration,exclude,vertebrate organ or cell type,"Organ, gland or cell type found only in vertebrates (or tetrapods)"
+GO:1901246,regulation of lung ciliated cell differentiation,exclude,vertebrate organ or cell type,"Organ, gland or cell type found only in vertebrates (or tetrapods)"
+GO:1901248,positive regulation of lung ciliated cell differentiation,exclude,vertebrate organ or cell type,"Organ, gland or cell type found only in vertebrates (or tetrapods)"
+GO:1901382,regulation of chorionic trophoblast cell proliferation,exclude,vertebrate organ or cell type,"Organ, gland or cell type found only in vertebrates (or tetrapods)"
+GO:1903413,cellular response to bile acid,exclude,vertebrate organ or cell type,"Organ, gland or cell type found only in vertebrates (or tetrapods)"
+GO:1903867,extraembryonic membrane development,exclude,vertebrate organ or cell type,"Organ, gland or cell type found only in vertebrates (or tetrapods)"
+GO:1904252,obsolete negative regulation of bile acid metabolic process,exclude,vertebrate organ or cell type,"Organ, gland or cell type found only in vertebrates (or tetrapods)"
+GO:1905327,tracheoesophageal septum formation,exclude,vertebrate organ or cell type,"Organ, gland or cell type found only in vertebrates (or tetrapods)"
+GO:2000345,regulation of hepatocyte proliferation,exclude,vertebrate organ or cell type,"Organ, gland or cell type found only in vertebrates (or tetrapods)"
+GO:0002072,optic cup morphogenesis involved in camera-type eye development,exclude,vertebrate sense organ,"Vertebrate sense organ (camera-type eye, inner ear, lateral line, placodes)"
+GO:0003409,optic cup structural organization,exclude,vertebrate sense organ,"Vertebrate sense organ (camera-type eye, inner ear, lateral line, placodes)"
+GO:0010842,retina layer formation,exclude,vertebrate sense organ,"Vertebrate sense organ (camera-type eye, inner ear, lateral line, placodes)"
+GO:0021836,chemorepulsion involved in postnatal olfactory bulb interneuron migration,exclude,vertebrate sense organ,"Vertebrate sense organ (camera-type eye, inner ear, lateral line, placodes)"
+GO:0030910,olfactory placode formation,exclude,vertebrate sense organ,"Vertebrate sense organ (camera-type eye, inner ear, lateral line, placodes)"
+GO:0031076,embryonic camera-type eye development,exclude,vertebrate sense organ,"Vertebrate sense organ (camera-type eye, inner ear, lateral line, placodes)"
+GO:0031290,retinal ganglion cell axon guidance,exclude,vertebrate sense organ,"Vertebrate sense organ (camera-type eye, inner ear, lateral line, placodes)"
+GO:0042472,inner ear morphogenesis,exclude,vertebrate sense organ,"Vertebrate sense organ (camera-type eye, inner ear, lateral line, placodes)"
+GO:0046666,retinal cell programmed cell death,exclude,vertebrate sense organ,"Vertebrate sense organ (camera-type eye, inner ear, lateral line, placodes)"
+GO:0048593,camera-type eye morphogenesis,exclude,vertebrate sense organ,"Vertebrate sense organ (camera-type eye, inner ear, lateral line, placodes)"
+GO:0048596,embryonic camera-type eye morphogenesis,exclude,vertebrate sense organ,"Vertebrate sense organ (camera-type eye, inner ear, lateral line, placodes)"
+GO:0048877,homeostasis of number of retina cells,exclude,vertebrate sense organ,"Vertebrate sense organ (camera-type eye, inner ear, lateral line, placodes)"
+GO:0048892,lateral line nerve development,exclude,vertebrate sense organ,"Vertebrate sense organ (camera-type eye, inner ear, lateral line, placodes)"
+GO:0048909,anterior lateral line nerve development,exclude,vertebrate sense organ,"Vertebrate sense organ (camera-type eye, inner ear, lateral line, placodes)"
+GO:0048918,posterior lateral line nerve development,exclude,vertebrate sense organ,"Vertebrate sense organ (camera-type eye, inner ear, lateral line, placodes)"
+GO:0060042,retina morphogenesis in camera-type eye,exclude,vertebrate sense organ,"Vertebrate sense organ (camera-type eye, inner ear, lateral line, placodes)"
+GO:0060235,lens induction in camera-type eye,exclude,vertebrate sense organ,"Vertebrate sense organ (camera-type eye, inner ear, lateral line, placodes)"
+GO:0060788,ectodermal placode formation,exclude,vertebrate sense organ,"Vertebrate sense organ (camera-type eye, inner ear, lateral line, placodes)"
+GO:0060900,embryonic camera-type eye formation,exclude,vertebrate sense organ,"Vertebrate sense organ (camera-type eye, inner ear, lateral line, placodes)"
+GO:0061072,iris morphogenesis,exclude,vertebrate sense organ,"Vertebrate sense organ (camera-type eye, inner ear, lateral line, placodes)"
+GO:0061074,regulation of neural retina development,exclude,vertebrate sense organ,"Vertebrate sense organ (camera-type eye, inner ear, lateral line, placodes)"
+GO:0061075,positive regulation of neural retina development,exclude,vertebrate sense organ,"Vertebrate sense organ (camera-type eye, inner ear, lateral line, placodes)"
+GO:0061303,cornea development in camera-type eye,exclude,vertebrate sense organ,"Vertebrate sense organ (camera-type eye, inner ear, lateral line, placodes)"
+GO:0071698,olfactory placode development,exclude,vertebrate sense organ,"Vertebrate sense organ (camera-type eye, inner ear, lateral line, placodes)"
+GO:0071699,olfactory placode morphogenesis,exclude,vertebrate sense organ,"Vertebrate sense organ (camera-type eye, inner ear, lateral line, placodes)"
+GO:0090103,cochlea morphogenesis,exclude,vertebrate sense organ,"Vertebrate sense organ (camera-type eye, inner ear, lateral line, placodes)"
+GO:1902863,regulation of embryonic camera-type eye development,exclude,vertebrate sense organ,"Vertebrate sense organ (camera-type eye, inner ear, lateral line, placodes)"
+GO:1902864,negative regulation of embryonic camera-type eye development,exclude,vertebrate sense organ,"Vertebrate sense organ (camera-type eye, inner ear, lateral line, placodes)"
+GO:1902866,regulation of retina development in camera-type eye,exclude,vertebrate sense organ,"Vertebrate sense organ (camera-type eye, inner ear, lateral line, placodes)"
+GO:1902868,positive regulation of retina development in camera-type eye,exclude,vertebrate sense organ,"Vertebrate sense organ (camera-type eye, inner ear, lateral line, placodes)"
+GO:1902872,regulation of horizontal cell localization,exclude,vertebrate sense organ,"Vertebrate sense organ (camera-type eye, inner ear, lateral line, placodes)"
+GO:1902873,negative regulation of horizontal cell localization,exclude,vertebrate sense organ,"Vertebrate sense organ (camera-type eye, inner ear, lateral line, placodes)"
+GO:0001502,cartilage condensation,exclude,vertebrate skeletal or oral tissue,"Bone, cartilage, teeth and oral structures of vertebrates; the echinoderm calcite endoskeleton is not homologous"
+GO:0001503,ossification,exclude,vertebrate skeletal or oral tissue,"Bone, cartilage, teeth and oral structures of vertebrates; the echinoderm calcite endoskeleton is not homologous"
+GO:0001649,osteoblast differentiation,exclude,vertebrate skeletal or oral tissue,"Bone, cartilage, teeth and oral structures of vertebrates; the echinoderm calcite endoskeleton is not homologous"
+GO:0001957,intramembranous ossification,exclude,vertebrate skeletal or oral tissue,"Bone, cartilage, teeth and oral structures of vertebrates; the echinoderm calcite endoskeleton is not homologous"
+GO:0002063,chondrocyte development,exclude,vertebrate skeletal or oral tissue,"Bone, cartilage, teeth and oral structures of vertebrates; the echinoderm calcite endoskeleton is not homologous"
+GO:0003413,chondrocyte differentiation involved in endochondral bone morphogenesis,exclude,vertebrate skeletal or oral tissue,"Bone, cartilage, teeth and oral structures of vertebrates; the echinoderm calcite endoskeleton is not homologous"
+GO:0003415,chondrocyte hypertrophy,exclude,vertebrate skeletal or oral tissue,"Bone, cartilage, teeth and oral structures of vertebrates; the echinoderm calcite endoskeleton is not homologous"
+GO:0003417,growth plate cartilage development,exclude,vertebrate skeletal or oral tissue,"Bone, cartilage, teeth and oral structures of vertebrates; the echinoderm calcite endoskeleton is not homologous"
+GO:0003418,growth plate cartilage chondrocyte differentiation,exclude,vertebrate skeletal or oral tissue,"Bone, cartilage, teeth and oral structures of vertebrates; the echinoderm calcite endoskeleton is not homologous"
+GO:0003431,growth plate cartilage chondrocyte development,exclude,vertebrate skeletal or oral tissue,"Bone, cartilage, teeth and oral structures of vertebrates; the echinoderm calcite endoskeleton is not homologous"
+GO:0003433,chondrocyte development involved in endochondral bone morphogenesis,exclude,vertebrate skeletal or oral tissue,"Bone, cartilage, teeth and oral structures of vertebrates; the echinoderm calcite endoskeleton is not homologous"
+GO:0030279,negative regulation of ossification,exclude,vertebrate skeletal or oral tissue,"Bone, cartilage, teeth and oral structures of vertebrates; the echinoderm calcite endoskeleton is not homologous"
+GO:0030282,bone mineralization,exclude,vertebrate skeletal or oral tissue,"Bone, cartilage, teeth and oral structures of vertebrates; the echinoderm calcite endoskeleton is not homologous"
+GO:0032331,negative regulation of chondrocyte differentiation,exclude,vertebrate skeletal or oral tissue,"Bone, cartilage, teeth and oral structures of vertebrates; the echinoderm calcite endoskeleton is not homologous"
+GO:0034505,tooth mineralization,exclude,vertebrate skeletal or oral tissue,"Bone, cartilage, teeth and oral structures of vertebrates; the echinoderm calcite endoskeleton is not homologous"
+GO:0036035,osteoclast development,exclude,vertebrate skeletal or oral tissue,"Bone, cartilage, teeth and oral structures of vertebrates; the echinoderm calcite endoskeleton is not homologous"
+GO:0036072,direct ossification,exclude,vertebrate skeletal or oral tissue,"Bone, cartilage, teeth and oral structures of vertebrates; the echinoderm calcite endoskeleton is not homologous"
+GO:0042476,odontogenesis,exclude,vertebrate skeletal or oral tissue,"Bone, cartilage, teeth and oral structures of vertebrates; the echinoderm calcite endoskeleton is not homologous"
+GO:0043586,tongue development,exclude,vertebrate skeletal or oral tissue,"Bone, cartilage, teeth and oral structures of vertebrates; the echinoderm calcite endoskeleton is not homologous"
+GO:0043587,tongue morphogenesis,exclude,vertebrate skeletal or oral tissue,"Bone, cartilage, teeth and oral structures of vertebrates; the echinoderm calcite endoskeleton is not homologous"
+GO:0044691,tooth eruption,exclude,vertebrate skeletal or oral tissue,"Bone, cartilage, teeth and oral structures of vertebrates; the echinoderm calcite endoskeleton is not homologous"
+GO:0045668,negative regulation of osteoblast differentiation,exclude,vertebrate skeletal or oral tissue,"Bone, cartilage, teeth and oral structures of vertebrates; the echinoderm calcite endoskeleton is not homologous"
+GO:0045669,positive regulation of osteoblast differentiation,exclude,vertebrate skeletal or oral tissue,"Bone, cartilage, teeth and oral structures of vertebrates; the echinoderm calcite endoskeleton is not homologous"
+GO:0045670,regulation of osteoclast differentiation,exclude,vertebrate skeletal or oral tissue,"Bone, cartilage, teeth and oral structures of vertebrates; the echinoderm calcite endoskeleton is not homologous"
+GO:0045671,negative regulation of osteoclast differentiation,exclude,vertebrate skeletal or oral tissue,"Bone, cartilage, teeth and oral structures of vertebrates; the echinoderm calcite endoskeleton is not homologous"
+GO:0045672,positive regulation of osteoclast differentiation,exclude,vertebrate skeletal or oral tissue,"Bone, cartilage, teeth and oral structures of vertebrates; the echinoderm calcite endoskeleton is not homologous"
+GO:0045778,positive regulation of ossification,exclude,vertebrate skeletal or oral tissue,"Bone, cartilage, teeth and oral structures of vertebrates; the echinoderm calcite endoskeleton is not homologous"
+GO:0051216,cartilage development,exclude,vertebrate skeletal or oral tissue,"Bone, cartilage, teeth and oral structures of vertebrates; the echinoderm calcite endoskeleton is not homologous"
+GO:0060346,bone trabecula formation,exclude,vertebrate skeletal or oral tissue,"Bone, cartilage, teeth and oral structures of vertebrates; the echinoderm calcite endoskeleton is not homologous"
+GO:0060349,bone morphogenesis,exclude,vertebrate skeletal or oral tissue,"Bone, cartilage, teeth and oral structures of vertebrates; the echinoderm calcite endoskeleton is not homologous"
+GO:0060351,cartilage development involved in endochondral bone morphogenesis,exclude,vertebrate skeletal or oral tissue,"Bone, cartilage, teeth and oral structures of vertebrates; the echinoderm calcite endoskeleton is not homologous"
+GO:0060534,trachea cartilage development,exclude,vertebrate skeletal or oral tissue,"Bone, cartilage, teeth and oral structures of vertebrates; the echinoderm calcite endoskeleton is not homologous"
+GO:0060661,submandibular salivary gland formation,exclude,vertebrate skeletal or oral tissue,"Bone, cartilage, teeth and oral structures of vertebrates; the echinoderm calcite endoskeleton is not homologous"
+GO:0060662,salivary gland cavitation,exclude,vertebrate skeletal or oral tissue,"Bone, cartilage, teeth and oral structures of vertebrates; the echinoderm calcite endoskeleton is not homologous"
+GO:0060690,epithelial cell differentiation involved in salivary gland development,exclude,vertebrate skeletal or oral tissue,"Bone, cartilage, teeth and oral structures of vertebrates; the echinoderm calcite endoskeleton is not homologous"
+GO:0060691,epithelial cell maturation involved in salivary gland development,exclude,vertebrate skeletal or oral tissue,"Bone, cartilage, teeth and oral structures of vertebrates; the echinoderm calcite endoskeleton is not homologous"
+GO:0061037,negative regulation of cartilage development,exclude,vertebrate skeletal or oral tissue,"Bone, cartilage, teeth and oral structures of vertebrates; the echinoderm calcite endoskeleton is not homologous"
+GO:0061182,negative regulation of chondrocyte development,exclude,vertebrate skeletal or oral tissue,"Bone, cartilage, teeth and oral structures of vertebrates; the echinoderm calcite endoskeleton is not homologous"
+GO:0061196,fungiform papilla development,exclude,vertebrate skeletal or oral tissue,"Bone, cartilage, teeth and oral structures of vertebrates; the echinoderm calcite endoskeleton is not homologous"
+GO:0061197,fungiform papilla morphogenesis,exclude,vertebrate skeletal or oral tissue,"Bone, cartilage, teeth and oral structures of vertebrates; the echinoderm calcite endoskeleton is not homologous"
+GO:0070172,positive regulation of tooth mineralization,exclude,vertebrate skeletal or oral tissue,"Bone, cartilage, teeth and oral structures of vertebrates; the echinoderm calcite endoskeleton is not homologous"
+GO:0071626,mastication,exclude,vertebrate skeletal or oral tissue,"Bone, cartilage, teeth and oral structures of vertebrates; the echinoderm calcite endoskeleton is not homologous"
+GO:1902026,regulation of cartilage condensation,exclude,vertebrate skeletal or oral tissue,"Bone, cartilage, teeth and oral structures of vertebrates; the echinoderm calcite endoskeleton is not homologous"
+GO:1902027,positive regulation of cartilage condensation,exclude,vertebrate skeletal or oral tissue,"Bone, cartilage, teeth and oral structures of vertebrates; the echinoderm calcite endoskeleton is not homologous"
+GO:1902733,regulation of growth plate cartilage chondrocyte differentiation,exclude,vertebrate skeletal or oral tissue,"Bone, cartilage, teeth and oral structures of vertebrates; the echinoderm calcite endoskeleton is not homologous"
+GO:1902738,regulation of chondrocyte differentiation involved in endochondral bone morphogenesis,exclude,vertebrate skeletal or oral tissue,"Bone, cartilage, teeth and oral structures of vertebrates; the echinoderm calcite endoskeleton is not homologous"
+GO:1903011,negative regulation of bone development,exclude,vertebrate skeletal or oral tissue,"Bone, cartilage, teeth and oral structures of vertebrates; the echinoderm calcite endoskeleton is not homologous"
+GO:1903041,regulation of chondrocyte hypertrophy,exclude,vertebrate skeletal or oral tissue,"Bone, cartilage, teeth and oral structures of vertebrates; the echinoderm calcite endoskeleton is not homologous"
+GO:1903042,negative regulation of chondrocyte hypertrophy,exclude,vertebrate skeletal or oral tissue,"Bone, cartilage, teeth and oral structures of vertebrates; the echinoderm calcite endoskeleton is not homologous"
+GO:1905747,negative regulation of saliva secretion,exclude,vertebrate skeletal or oral tissue,"Bone, cartilage, teeth and oral structures of vertebrates; the echinoderm calcite endoskeleton is not homologous"
+GO:1905748,hard palate morphogenesis,exclude,vertebrate skeletal or oral tissue,"Bone, cartilage, teeth and oral structures of vertebrates; the echinoderm calcite endoskeleton is not homologous"
+GO:2001204,regulation of osteoclast development,exclude,vertebrate skeletal or oral tissue,"Bone, cartilage, teeth and oral structures of vertebrates; the echinoderm calcite endoskeleton is not homologous"
+GO:2001205,negative regulation of osteoclast development,exclude,vertebrate skeletal or oral tissue,"Bone, cartilage, teeth and oral structures of vertebrates; the echinoderm calcite endoskeleton is not homologous"
+GO:0001525,angiogenesis,exclude,vertebrate vascular system,Endothelium-lined vascular system and its regulation are absent in echinoderms
+GO:0001568,blood vessel development,exclude,vertebrate vascular system,Endothelium-lined vascular system and its regulation are absent in echinoderms
+GO:0001570,vasculogenesis,exclude,vertebrate vascular system,Endothelium-lined vascular system and its regulation are absent in echinoderms
+GO:0001885,endothelial cell development,exclude,vertebrate vascular system,Endothelium-lined vascular system and its regulation are absent in echinoderms
+GO:0001944,vasculature development,exclude,vertebrate vascular system,Endothelium-lined vascular system and its regulation are absent in echinoderms
+GO:0001991,regulation of systemic arterial blood pressure by circulatory renin-angiotensin,exclude,vertebrate vascular system,Endothelium-lined vascular system and its regulation are absent in echinoderms
+GO:0002002,regulation of angiotensin levels in blood,exclude,vertebrate vascular system,Endothelium-lined vascular system and its regulation are absent in echinoderms
+GO:0002003,angiotensin maturation,exclude,vertebrate vascular system,Endothelium-lined vascular system and its regulation are absent in echinoderms
+GO:0002040,sprouting angiogenesis,exclude,vertebrate vascular system,Endothelium-lined vascular system and its regulation are absent in echinoderms
+GO:0002042,cell migration involved in sprouting angiogenesis,exclude,vertebrate vascular system,Endothelium-lined vascular system and its regulation are absent in echinoderms
+GO:0002043,blood vessel endothelial cell proliferation involved in sprouting angiogenesis,exclude,vertebrate vascular system,Endothelium-lined vascular system and its regulation are absent in echinoderms
+GO:0003083,negative regulation of renal output by angiotensin,exclude,vertebrate vascular system,Endothelium-lined vascular system and its regulation are absent in echinoderms
+GO:0003106,negative regulation of glomerular filtration by angiotensin,exclude,vertebrate vascular system,Endothelium-lined vascular system and its regulation are absent in echinoderms
+GO:0005577,fibrinogen complex,exclude,vertebrate vascular system,Endothelium-lined vascular system and its regulation are absent in echinoderms
+GO:0010815,bradykinin catabolic process,exclude,vertebrate vascular system,Endothelium-lined vascular system and its regulation are absent in echinoderms
+GO:0014045,establishment of endothelial blood-brain barrier,exclude,vertebrate vascular system,Endothelium-lined vascular system and its regulation are absent in echinoderms
+GO:0035633,maintenance of blood-brain barrier,exclude,vertebrate vascular system,Endothelium-lined vascular system and its regulation are absent in echinoderms
+GO:0043534,blood vessel endothelial cell migration,exclude,vertebrate vascular system,Endothelium-lined vascular system and its regulation are absent in echinoderms
+GO:0045765,regulation of angiogenesis,exclude,vertebrate vascular system,Endothelium-lined vascular system and its regulation are absent in echinoderms
+GO:0045766,positive regulation of angiogenesis,exclude,vertebrate vascular system,Endothelium-lined vascular system and its regulation are absent in echinoderms
+GO:0060055,angiogenesis involved in wound healing,exclude,vertebrate vascular system,Endothelium-lined vascular system and its regulation are absent in echinoderms
+GO:0060856,establishment of blood-brain barrier,exclude,vertebrate vascular system,Endothelium-lined vascular system and its regulation are absent in echinoderms
+GO:0061028,establishment of endothelial barrier,exclude,vertebrate vascular system,Endothelium-lined vascular system and its regulation are absent in echinoderms
+GO:0061301,cerebellum vasculature morphogenesis,exclude,vertebrate vascular system,Endothelium-lined vascular system and its regulation are absent in echinoderms
+GO:0061304,retinal blood vessel morphogenesis,exclude,vertebrate vascular system,Endothelium-lined vascular system and its regulation are absent in echinoderms
+GO:0090557,establishment of endothelial intestinal barrier,exclude,vertebrate vascular system,Endothelium-lined vascular system and its regulation are absent in echinoderms
+GO:0090673,endothelial cell-matrix adhesion,exclude,vertebrate vascular system,Endothelium-lined vascular system and its regulation are absent in echinoderms
+GO:1901342,regulation of vasculature development,exclude,vertebrate vascular system,Endothelium-lined vascular system and its regulation are absent in echinoderms
+GO:1904018,positive regulation of vasculature development,exclude,vertebrate vascular system,Endothelium-lined vascular system and its regulation are absent in echinoderms
+GO:1990962,xenobiotic transport across blood-brain barrier,exclude,vertebrate vascular system,Endothelium-lined vascular system and its regulation are absent in echinoderms
+GO:0001602,pancreatic polypeptide receptor activity,keep,conserved homologue,Neuropeptide Y-like receptors present in echinoderms
+GO:0005123,death receptor binding,keep,conserved homologue,TNF-like ligands present in echinoderms
+GO:0005161,platelet-derived growth factor receptor binding,keep,conserved homologue,PDGF/VEGF-like growth factors and receptors present in echinoderms
+GO:0008390,testosterone 16-alpha-hydroxylase activity,keep,conserved homologue,Cytochrome P450 activity; sex steroids reported in echinoderms
+GO:0019048,obsolete modulation by virus of host process,keep,conserved homologue,Generic virus-host interaction
+GO:0032996,Bcl3-Bcl10 complex,keep,conserved homologue,NF-kB and Bcl10 pathway components present in echinoderms
+GO:0033257,Bcl3/NF-kappaB2 complex,keep,conserved homologue,NF-kB present in echinoderms; complex defined in mammals
+GO:0038177,death receptor agonist activity,keep,conserved homologue,TNF-like ligands present in echinoderms
+GO:0048407,platelet-derived growth factor binding,keep,conserved homologue,PDGF/VEGF-like growth factors and receptors present in echinoderms
+GO:0050649,testosterone 6-beta-hydroxylase activity,keep,conserved homologue,Cytochrome P450 activity; sex steroids reported in echinoderms
+GO:0101020,estrogen 16-alpha-hydroxylase activity,keep,conserved homologue,Cytochrome P450 activity; sex steroids reported in echinoderms
+GO:1903863,P granule assembly,keep,conserved homologue,Germ granules present in echinoderms

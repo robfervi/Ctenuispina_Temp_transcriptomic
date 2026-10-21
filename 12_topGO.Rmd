@@ -1,0 +1,666 @@
+---
+title: "GO enrichment (topGO) — Coscinasterias tenuispina thermal gradient"
+output:
+  html_document:
+    toc: true
+    toc_float: true
+    code_folding: show
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE, message = FALSE, warning = FALSE)
+```
+
+## Overview
+
+Runs GO enrichment (BP/MF/CC, four Fisher-test algorithms) on the up- and down-regulated gene sets
+from each of the three DESeq2 comparisons (`11_DESeq2_fig3.Rmd`), then builds a combined 6-panel bubble
+plot of the elim-Fisher significant terms.
+
+Adapted from the *P. lividus* Fuencaliente CO2-vent topGO script. The one structural change: that
+project had a ready-made gene→GO table (`association2.txt`) from a published genome annotation.
+*C. tenuispina*'s transcriptome is de novo (no published annotation), so Section 1 below **builds**
+that table from the eggNOG-mapper output instead. Note eggNOG was run per-**protein** (TransDecoder
+id, e.g. `MSTRG.12345.3.p1`) while featureCounts counts per-**gene** (`MSTRG.12345`) — Section 1
+collapses GO terms up to the gene level accordingly (union across a gene's isoforms).
+
+Reporting convention carried over from the *P. lividus* script: results are reported as raw
+elim-Fisher p-values (< 0.05), not FDR-adjusted, because the elim algorithm's term-by-term
+dependence violates the independence assumption behind standard multiple-testing correction.
+
+**Input:**
+
+- `cten_eggnog.emapper.annotations` (from `10_eggnog.sh`)
+- `universe_<contrast>.txt` (from `11_DESeq2_fig3.Rmd`): background gene set per contrast = genes with a
+  non-NA DESeq2 adjusted p-value (i.e. actually tested; excludes independent-filtering/outlier genes)
+- `DEG_<contrast>_up.txt` / `DEG_<contrast>_down.txt` for `21vs16`, `26vs16`, `26vs21`
+
+**Output:**
+
+- `cten_association.txt` (built here, gene → GO)
+- `GO_enrichment_results_all_<contrast>_<direction>.csv` (all terms, all methods)
+- `GO_enrichment_SIGresults_elim_top15_<contrast>_<direction>.csv`
+- `GO_BubblePlots_6panel_elim.pdf`
+
+## 0. Libraries
+
+```{r libraries}
+# BiocManager::install(c("topGO", "clusterProfiler", "GO.db"))  # uncomment if needed
+
+library(dplyr)
+library(tidyr)
+library(ggplot2)
+library(topGO)
+library(GO.db)
+library(patchwork)
+```
+
+## 0b. Sanity check
+
+Fails early with a clear message instead of a cryptic "cannot open the connection" if the working
+directory doesn't have everything `11_DESeq2_fig3.Rmd` wrote out (usually a wrong/stale `getwd()` — check
+it, and fix with `setwd(...)` or in RStudio `Session > Set Working Directory > To Source File Location`
+if this notebook lives in the same folder as the data).
+
+```{r sanity-check}
+required_inputs <- c(
+  "cten_eggnog.emapper.annotations",
+  paste0("universe_", c("21vs16", "26vs16", "26vs21"), ".txt"),
+  paste0("DEG_", rep(c("21vs16", "26vs16", "26vs21"), each = 2), "_",
+         rep(c("up", "down"), 3), ".txt")
+)
+missing_inputs <- required_inputs[!file.exists(required_inputs)]
+if (length(missing_inputs) > 0) {
+  stop("Missing input file(s) in working directory (", getwd(), "):\n  - ",
+       paste(missing_inputs, collapse = "\n  - "),
+       "\nMake sure this R session's working directory is the same folder where ",
+       "11_DESeq2 wrote its outputs (check with getwd(), fix with setwd(...)).")
+}
+```
+
+## 1. Build the gene → GO association table from the eggNOG annotation
+
+```{r build-association}
+egg_cols <- c("query", "seed_ortholog", "evalue", "score", "eggNOG_OGs", "max_annot_lvl",
+              "COG_category", "Description", "Preferred_name", "GOs", "EC", "KEGG_ko",
+              "KEGG_Pathway", "KEGG_Module", "KEGG_Reaction", "KEGG_rclass", "BRITE",
+              "KEGG_TC", "CAZy", "BiGG_Reaction", "PFAMs")
+
+egg <- read.delim("cten_eggnog.emapper.annotations", comment.char = "#", header = FALSE,
+                   stringsAsFactors = FALSE, col.names = egg_cols)
+
+# TransDecoder protein id -> gene id: MSTRG.12345.3.p1 -> MSTRG.12345
+egg$Gene <- sub("\\.[0-9]+\\.p[0-9]+$", "", egg$query)
+
+egg <- egg[egg$GOs != "-" & egg$GOs != "" & !is.na(egg$GOs), c("Gene", "GOs")]
+
+# eggNOG separates multiple GOs with "," - pool GOs across all of a gene's
+# transcripts/isoforms (union of unique terms), re-join with ";" to match
+# the separator the rest of this notebook expects
+association <- egg %>%
+  group_by(Gene) %>%
+  summarise(GO = paste(unique(unlist(strsplit(GOs, ","))), collapse = ";"), .groups = "drop")
+
+write.table(association, "cten_association.txt", sep = "\t", quote = FALSE, row.names = FALSE)
+cat("Genes with at least one GO term:", nrow(association), "\n")
+```
+
+## 2. Load the gene → GO annotation once (shared across contrasts)
+
+```{r load-association}
+annotations <- read.table("cten_association.txt", header = TRUE, stringsAsFactors = FALSE, sep = "\t")
+colnames(annotations) <- c("Gene", "GO")
+annotations <- annotations[annotations$GO != "-", ]
+annotations_expanded <- annotations %>% separate_rows(GO, sep = ";")
+gene2GO <- split(annotations_expanded$GO, annotations_expanded$Gene)
+
+# The background universe is NOT loaded here: it is contrast-specific
+# (universe_<contrast>.txt) and is read inside run_topGO_analysis() below.
+```
+
+## 3. Run all 4 Fisher-test algorithms for one ontology
+
+```{r topgo-ontology-function}
+run_topGO_ontology <- function(gene_list, ontology, category_name) {
+  GOdata <- new("topGOdata", description = "GO analysis", ontology = ontology,
+                allGenes = gene_list, geneSelectionFun = function(x) x == 1,
+                annot = annFUN.gene2GO, gene2GO = gene2GO)
+
+  allGO <- usedGO(GOdata)
+  resultFisher      <- runTest(GOdata, algorithm = "classic",     statistic = "fisher")
+  result_elim       <- runTest(GOdata, algorithm = "elim",        statistic = "fisher")
+  result_weight     <- runTest(GOdata, algorithm = "weight",      statistic = "fisher")
+  result_parentchild <- runTest(GOdata, algorithm = "parentchild", statistic = "fisher")
+
+  GenTable(GOdata,
+           classicFisher = resultFisher,
+           elimFisher = result_elim,
+           weightFisher = result_weight,
+           parentchildFisher = result_parentchild,
+           orderBy = "classicFisher",
+           topNodes = length(allGO)) %>%
+    mutate(Category = category_name,
+           across(c(classicFisher, elimFisher, weightFisher, parentchildFisher), as.numeric))
+}
+```
+
+## 4. Full enrichment for one DEG set (up or down of one contrast)
+
+```{r topgo-analysis-function}
+run_topGO_analysis <- function(degs_file, universe_file, label) {
+
+  universe <- read.table(universe_file, header = FALSE, stringsAsFactors = FALSE)$V1
+  degs <- read.table(degs_file, header = FALSE, stringsAsFactors = FALSE)$V1
+  stopifnot(all(degs %in% universe))  # DEGs must be a subset of the tested genes
+  gene_list <- factor(as.integer(universe %in% degs), levels = c(0, 1))
+  names(gene_list) <- universe
+  cat(label, ": universe =", length(universe), "tested genes,",
+      sum(names(gene_list) %in% names(gene2GO)), "with GO;",
+      length(degs), "DEGs\n")
+
+  table_BP <- run_topGO_ontology(gene_list, "BP", "Biological Process")
+  table_MF <- run_topGO_ontology(gene_list, "MF", "Molecular Function")
+  table_CC <- run_topGO_ontology(gene_list, "CC", "Cellular Component")
+
+  # classicFisher_FDR: BH correction of the classic (non-hierarchy-aware) p-values,
+  # applied within each ontology (BP/MF/CC) separately - added purely so you can
+  # compare algorithms in Section 5b below, NOT used to pick the reported results.
+  combined <- bind_rows(table_BP, table_MF, table_CC) %>%
+    group_by(Category) %>%
+    mutate(classicFisher_FDR = p.adjust(classicFisher, method = "BH")) %>%
+    ungroup()
+  write.csv(combined, paste0("GO_enrichment_results_all_", label, ".csv"), row.names = FALSE)
+
+  # elim-Fisher significant terms, top 15 per category, with full GO term names
+  sig_elim <- combined %>%
+    filter(elimFisher < 0.05) %>%
+    group_by(Category) %>%
+    slice_min(elimFisher, n = 15) %>%
+    ungroup()
+  sig_elim$Term <- Term(GOTERM[sig_elim$GO.ID])
+
+  write.csv(sig_elim, paste0("GO_enrichment_SIGresults_elim_top15_", label, ".csv"), row.names = FALSE)
+  list(combined = combined, sig_elim = sig_elim)
+}
+```
+
+## 5. Run for the 3 comparisons × 2 directions (6 gene sets)
+
+```{r run-all-contrasts}
+contrasts <- c("21vs16", "26vs16", "26vs21")
+directions <- c("up", "down")
+
+go_results <- list()  # elim top-15 per gene set, feeds the bubble plots (Section 6)
+go_all     <- list()  # full per-term table, all methods, feeds the algorithm comparison (Section 5b)
+for (contrast in contrasts) {
+  for (direction in directions) {
+    label <- paste0(contrast, "_", direction)
+    degs_file <- paste0("DEG_", contrast, "_", direction, ".txt")
+    universe_file <- paste0("universe_", contrast, ".txt")
+    out <- run_topGO_analysis(degs_file, universe_file, label)
+    go_results[[label]] <- out$sig_elim
+    go_all[[label]]     <- out$combined
+  }
+}
+```
+
+## 5b. Comparing algorithms
+
+Purely diagnostic — this does **not** change which results get written to the `*_SIGresults_*` CSVs or
+the bubble plot below (both still use elim, the field-standard choice for a GO DAG; see the Overview
+for why). The point here is to see *how much* classic Fisher inflates term counts on this dataset
+specifically, and to have a number to cite if a reviewer asks why elim was used instead of a plain
+FDR-corrected Fisher test — not to pick whichever algorithm happens to give the most hits.
+
+```{r algorithm-comparison-table}
+alpha <- 0.05
+algo_comparison <- bind_rows(lapply(names(go_all), function(label) {
+  df <- go_all[[label]]
+  data.frame(
+    gene_set          = label,
+    n_terms_tested    = nrow(df),
+    n_sig_classic_raw = sum(df$classicFisher < alpha, na.rm = TRUE),
+    n_sig_classic_FDR = sum(df$classicFisher_FDR < alpha, na.rm = TRUE),
+    n_sig_elim        = sum(df$elimFisher < alpha, na.rm = TRUE),
+    n_sig_weight      = sum(df$weightFisher < alpha, na.rm = TRUE),
+    n_sig_parentchild = sum(df$parentchildFisher < alpha, na.rm = TRUE)
+  )
+}))
+
+knitr::kable(algo_comparison, caption = "GO terms called significant (p or FDR < 0.05) by algorithm, per gene set")
+write.csv(algo_comparison, "GO_algorithm_comparison.csv", row.names = FALSE)
+```
+
+```{r algorithm-comparison-plot, fig.width=10, fig.height=6}
+algo_comparison_long <- algo_comparison %>%
+  tidyr::pivot_longer(cols = starts_with("n_sig_"), names_to = "method", values_to = "n_sig") %>%
+  mutate(method = recode(method,
+                          n_sig_classic_raw = "classic (raw p)",
+                          n_sig_classic_FDR = "classic (BH-FDR)",
+                          n_sig_elim        = "elim (raw p)",
+                          n_sig_weight      = "weight (raw p)",
+                          n_sig_parentchild = "parent-child (raw p)"))
+
+ggplot(algo_comparison_long, aes(x = gene_set, y = n_sig, fill = method)) +
+  geom_col(position = "dodge") +
+  labs(x = NULL, y = "GO terms significant (< 0.05)", fill = "Algorithm",
+       title = "GO terms called significant by algorithm, per gene set") +
+  theme_minimal(base_size = 12) +
+  theme(axis.text.x = element_text(angle = 40, hjust = 1))
+ggsave("GO_algorithm_comparison.pdf", width = 10, height = 6)
+```
+
+**Reading this table:** expect `classic (raw p)` to be the highest bar almost everywhere — that is
+the inheritance-inflation effect described above, not evidence that classic is finding more real
+signal. `classic (BH-FDR)` corrects for the number of terms tested but not for the GO hierarchy, so
+it typically still overlaps heavily with classic's false positives while sometimes under-calling
+terms that elim/weight correctly keep. If elim, weight and parent-child roughly agree with each
+other and are all well below classic, that agreement is the reassuring signal — report elim (as
+already done below) and mention this comparison in the methods/supplementary if a reviewer might
+ask about algorithm choice.
+
+## 6a. Export significant terms to REVIGO (reduce redundancy)
+
+REVIGO (<http://revigo.irb.hr/>) clusters semantically similar GO terms and picks one
+"representative" per cluster, so the plot below shows distinct functions instead of five near-
+duplicate wordings of the same process. It works on one ontology at a time, so we pool the elim-
+significant terms across all 6 gene sets (keeping each term's best/lowest p-value) and write one
+file per ontology.
+
+**Note:** REVIGO has changed its export column names between versions, so the import code below
+matches columns by name pattern rather than exact position. If it stops with an error, compare the
+header of the downloaded table with the patterns in `read_revigo_output()`.
+
+```{r revigo-export}
+# REVIGO caps each ontology submission at 2000 terms. Pooling every
+# elim-significant term across all 6 gene sets can exceed that (e.g. BP
+# alone had 2075). Rather than trimming an arbitrary 75 terms by hand,
+# cap how many terms EACH gene set contributes per ontology first - the
+# final plot only ever shows the top 15 per gene set/category anyway, so
+# keeping the top 100 per gene set is generous headroom that can't lose
+# anything that would have mattered, while comfortably clearing the cap
+# (6 gene sets x 100 = 600 max, well under 2000, even before de-duplication).
+REVIGO_TOP_N <- 100
+ 
+revigo_input <- bind_rows(go_all, .id = "gene_set") %>%
+  filter(elimFisher < 0.05) %>%
+  group_by(gene_set, Category) %>%
+  slice_min(elimFisher, n = REVIGO_TOP_N) %>%
+  ungroup() %>%
+  group_by(Category, GO.ID) %>%
+  summarise(elimFisher = min(elimFisher), .groups = "drop")
+ 
+cat("Terms per ontology after capping to top", REVIGO_TOP_N, "per gene set:\n")
+print(table(revigo_input$Category))
+ 
+for (ontology_name in unique(revigo_input$Category)) {
+  out_file <- paste0("revigo_input_", gsub(" ", "_", ontology_name), ".txt")
+  revigo_input %>%
+    filter(Category == ontology_name) %>%
+    dplyr::select(GO.ID, elimFisher) %>%
+    write.table(out_file, sep = "\t", row.names = FALSE, col.names = FALSE, quote = FALSE)
+  message("Wrote ", out_file, " - ",
+          sum(revigo_input$Category == ontology_name), " terms")
+}
+```
+
+Now, for each of the 3 files (`revigo_input_Biological_Process.txt`, `_Molecular_Function.txt`,
+`_Cellular_Component.txt`):
+
+1. Go to <http://revigo.irb.hr/>, paste or upload the file's contents into the GO term list box.
+2. Set **"Associated values are"** to *p-values* (they're raw elim p-values, smaller = more
+   significant — leave "remove obsolete/eliminated terms" and similar defaults on).
+3. Set the ontology to match the file (Biological Process / Molecular Function / Cellular Component).
+4. Since *C. tenuispina* has no dedicated database in REVIGO, set the reference database to
+   **"Whole UniProt"**.
+5. Pick a similarity cutoff — **Medium (0.7)** is REVIGO's own default and a reasonable starting
+   point; go to **Small (0.5)** if you want a more aggressive reduction for the figure.
+6. Run it, then download/export the results table for that ontology as CSV.
+
+Save the three downloaded files next to this notebook (rename them if needed) before running the
+next chunk.
+
+## 6b. Read REVIGO's output back in, keep only the non-redundant representative terms
+
+```{r revigo-import}
+read_revigo_output <- function(file) {
+  df <- read.delim(file, sep = "\t", stringsAsFactors = FALSE)
+  names(df) <- tolower(gsub("[ ._]", "", names(df)))  # normalise "TermID"/"term_ID" -> "termid"
+ 
+  id_col   <- names(df)[grepl("termid|^goid$|goterm", names(df))][1]
+  disp_col <- names(df)[grepl("dispensab", names(df))][1]
+  elim_col <- names(df)[grepl("eliminat", names(df))][1]
+ 
+  if (is.na(id_col)) {
+    stop("Could not find a GO-id column in ", file, " (columns found: ",
+         paste(names(df), collapse = ", "), "). Adjust the patterns in read_revigo_output().")
+  }
+  df$GO.ID <- df[[id_col]]
+ 
+  if (!is.na(elim_col)) {
+    df$kept <- !as.logical(toupper(df[[elim_col]]) == "TRUE")
+  } else if (!is.na(disp_col)) {
+    df$kept <- df[[disp_col]] < 0.5   # REVIGO's own commonly-used "non-redundant" cutoff
+  } else {
+    stop("Could not find an 'Eliminated' or 'Dispensability' column in ", file,
+         " (columns found: ", paste(names(df), collapse = ", "),
+         "). Adjust the patterns in read_revigo_output().")
+  }
+  df
+}
+ 
+revigo_files <- c("Biological Process" = "Revigo_BP_Table.tsv",
+                   "Molecular Function" = "Revigo_MF_Table.tsv",
+                   "Cellular Component" = "Revigo_CC_Table.tsv")
+ 
+revigo_kept <- lapply(revigo_files, read_revigo_output)
+ 
+kept_ids <- bind_rows(lapply(names(revigo_kept), function(ontology_name) {
+  df <- revigo_kept[[ontology_name]]
+  data.frame(Category = ontology_name,
+             GO.ID    = df$GO.ID[df$kept],
+             Name     = df$name[df$kept])   # edited short label from the REVIGO table (used in the plot)
+}))
+ 
+cat("Terms kept after REVIGO reduction:\n")
+table(kept_ids$Category)
+```
+
+
+## 6b-bis. Exclude taxonomically implausible GO terms
+
+GO annotations for a de novo echinoderm transcriptome are transferred from orthologs (eggNOG),
+mostly from vertebrate, insect or plant/bacterial models. Some enriched terms therefore describe
+structures or pathways echinoderms don't have (e.g. *Lewy body*, *oenocyte delamination*,
+*type I interferon*). These terms are removed **before** the top-N selection, so each freed slot is
+filled by the next REVIGO-representative term ranked by p-value. Replacement terms are NOT hand-picked.
+
+The exclusion criteria are fixed in advance and applied the same way to all 6 gene sets. A term is
+excluded when a formal GO taxon constraint excludes Asteroidea, or when its name refers to a structure,
+organ, cell type, hormone, immune molecule or process absent from echinoderms, or to a human disease or
+pharmaceutical compound. Terms named after vertebrate homologues with potentially conserved functions in
+echinoderms are kept. The removed terms are written to `GO_excluded_terms.csv`; they are still in the
+full-results CSVs.
+
+The screening list (`GO_exclusion_screening.csv`, in `metadata/` in the repository) covers all 2,622
+elim-significant terms across the 6 gene sets and 3 ontologies, with one row per term that needed a
+decision (770 excluded, 12 kept), its category and the reason.
+
+```{r exclude-terms}
+# Exclusion list = GO_exclusion_screening.csv (one row per screened term, with
+# the reason). Only rows with decision == "exclude" are removed; "keep" rows
+# (borderline cases, reviewed and kept) stay in the plot.
+# Matching is by GO ID, so truncated/renamed term labels don't matter.
+screening   <- read.csv("GO_exclusion_screening.csv", stringsAsFactors = FALSE)
+EXCLUDE_IDS <- screening$GO.ID[screening$decision == "exclude"]
+cat(length(EXCLUDE_IDS), "GO terms excluded;",
+    sum(screening$decision == "keep"), "borderline terms reviewed and kept\n")
+```
+
+```{r revigo-filter}
+# Rebuild the per-gene-set, top-N-per-category table used for plotting, but
+# restricted to REVIGO's non-redundant representative terms and without the
+# excluded terms. go_results (the unreduced version, already saved to the
+# *_SIGresults_* CSVs) is left as-is.
+BUBBLE_TOP_N <- 5
+candidates <- lapply(go_all, function(df) {
+  df %>%
+    filter(elimFisher < 0.05) %>%
+    inner_join(kept_ids, by = c("Category", "GO.ID")) %>%
+    mutate(Term_full = unname(Term(GOTERM[GO.ID])),   # official full GO name (GO.db)
+           Term      = Name,                            # short edited label (REVIGO table) -> plot
+           excluded = GO.ID %in% EXCLUDE_IDS)
+})
+
+# Log removed terms (for the supplementary table)
+excluded_log <- bind_rows(candidates, .id = "gene_set") %>%
+  filter(excluded) %>%
+  dplyr::select(gene_set, Category, GO.ID, Term_full, Significant, elimFisher)
+write.csv(excluded_log, "GO_excluded_terms.csv", row.names = FALSE)
+knitr::kable(excluded_log, caption = "Excluded GO terms (taxonomically implausible)")
+
+go_results_reduced <- lapply(candidates, function(df) {
+  df %>%
+    filter(!excluded) %>%
+    group_by(Category) %>%
+    arrange(elimFisher, desc(Significant), GO.ID, .by_group = TRUE) %>%
+    slice_head(n = BUBBLE_TOP_N) %>%
+    ungroup()
+})
+
+# Final plotted list, in the plot's order, as a CSV
+go_list <- bind_rows(go_results_reduced, .id = "gene_set") %>%
+  separate(gene_set, into = c("contrast", "direction"), sep = "_") %>%
+  mutate(Category = factor(Category, levels = c("Biological Process", "Molecular Function", "Cellular Component"))) %>%
+  arrange(contrast, Category, direction, desc(Significant), elimFisher) %>%
+  dplyr::select(contrast, Category, direction, GO.ID, Term, Term_full, Significant, Annotated, elimFisher)
+write.csv(go_list, "GO_REVIGO_top5_list.csv", row.names = FALSE)
+```
+ 
+## 6c. Combined 6-panel bubble plot (elim-Fisher significant terms, REVIGO-reduced)
+
+Layout of the final figure (one block per contrast, top to bottom 21 vs 16, 26 vs 16, 26 vs 21):
+
+```
+Up-regulated at X °C            X vs Y °C            Down-regulated at X °C
+[term labels | bubbles]                    [bubbles | term labels]
+```
+
+- Term labels sit on coloured bands by ontology (BP dark, MF medium, CC light); bubbles use the
+  same colours, so the ontology legend at the bottom covers both.
+- Within each ontology block, terms are ordered by number of genes (most first). WHICH terms are
+  shown is still the top `BUBBLE_TOP_N` by elim p-value (Section 6b); this only sets display order.
+- The x-axis (number of genes) is shared across all 6 panels, so bubble positions are directly
+  comparable between contrasts.
+- Long GO names are shortened with a fixed, editable abbreviation table (`TERM_ABBREVIATIONS`), so
+  the same rule applies to every panel. Full names stay in `GO_REVIGO_top5_list.csv`.
+
+### 6c.1 Settings
+
+```{r bubble-settings}
+# Ontology colours: points (darker) and label bands (lighter)
+CAT_LEVELS <- c("Biological Process", "Molecular Function", "Cellular Component")
+CAT_POINT_COLORS <- c("Biological Process" = "#F4682C",
+                      "Molecular Function" = "#FFAA4D",
+                      "Cellular Component" = "#FCE7D6")
+CAT_BAND_COLORS  <- c("Biological Process" = "#F89B6C",
+                      "Molecular Function" = "#FFCC94",
+                      "Cellular Component" = "#FDF1E6")
+
+# Text sizes in points (final size in the exported figure)
+LABEL_PT  <- 7.5   # GO term labels
+AXIS_PT   <- 7     # axis numbers
+HEADER_PT <- 8.5   # "Up-regulated at ..." / "Down-regulated at ..."
+TITLE_PT  <- 12    # contrast title ("26 vs 16 °C"), larger than the up/down headers
+POINT_SIZE <- 2.6  # bubble size (ggplot size units)
+
+# Relative widths of the 4 columns: labels | bubbles | bubbles | labels
+COLUMN_WIDTHS <- c(2.1, 1, 1, 2.1)
+
+# Final hard limit on label length after abbreviation (ASCII "..." so it
+# renders with the default pdf device)
+TERM_MAX_CHARS <- 46
+
+# Abbreviations applied to every GO term name, in this order
+# (regular expressions, case-insensitive). Edit/add rows as needed and cite
+# the convention in the figure legend if a reviewer could be confused.
+TERM_ABBREVIATIONS <- c(
+  "DNA-binding transcription activator activity" = "TF activator activity",
+  "DNA-binding transcription factor activity"    = "TF activity",
+  "transcription factor"                         = "TF",
+  "negative regulation of"                       = "neg. reg. of",
+  "positive regulation of"                       = "pos. reg. of",
+  "regulation of"                                = "reg. of",
+  "RNA polymerase II"                            = "RNA Pol II",
+  "RNA polymerase"                               = "RNA Pol",
+  "transcription preinitiation complex"          = "PIC",
+  "preinitiation complex"                        = "PIC",
+  "nuclear pore complex"                         = "NPC",
+  "double-strand break repair"                   = "DSB repair",
+  "endoplasmic reticulum"                        = "ER",
+  "epidermal growth factor"                      = "EGF",
+  "telomere maintenance"                         = "telomere maint.",
+  "semi-conservative replication"                = "semi-conservative repl.",
+  "G protein-coupled receptor"                   = "GPCR",
+  "biosynthetic process"                         = "biosynthesis",
+  " stimulus$"                                   = "",
+  # Molecular Function names: drop the trailing "activity" (e.g. "thymidine
+  # kinase activity" -> "thymidine kinase"), as in the reference figure
+  " activity$"                                   = ""
+)
+```
+
+### 6c.2 Helper functions
+
+```{r bubble-plot-functions}
+abbreviate_term <- function(x) {
+  for (pattern in names(TERM_ABBREVIATIONS)) {
+    x <- gsub(pattern, TERM_ABBREVIATIONS[[pattern]], x, ignore.case = TRUE)
+  }
+  # Capitalise the first letter, except names like "mRNA ..." or "dNMP ..."
+  # (lowercase letter followed by an uppercase one)
+  keep_lower <- grepl("^[a-z][A-Z]", x)
+  x[!keep_lower] <- paste0(toupper(substr(x[!keep_lower], 1, 1)), substring(x[!keep_lower], 2))
+  ifelse(nchar(x) > TERM_MAX_CHARS, paste0(substr(x, 1, TERM_MAX_CHARS - 3), "..."), x)
+}
+
+prep_go <- function(df) {
+  df %>%
+    mutate(Category = factor(Category, levels = CAT_LEVELS),
+           label    = abbreviate_term(Term)) %>%
+    arrange(Category, desc(Significant), elimFisher) %>%
+    mutate(row      = row_number(),
+           band_col = CAT_BAND_COLORS[as.character(Category)])
+}
+
+panels <- lapply(go_results_reduced, prep_go)
+
+# Shared across all panels: same row height everywhere (panels with fewer
+# terms leave empty rows at the bottom instead of stretching), and the same
+# x-axis range for the number of genes
+N_ROWS      <- max(sapply(panels, nrow))
+count_limit <- max(sapply(panels, function(df) max(df$Significant)))
+# The x-axis starts at 1 (the minimum possible number of genes in an enriched
+# term), not 0, so a term with 1-2 genes is not read as "no genes"
+x_breaks    <- scales::breaks_pretty(n = 4)(c(0, count_limit))
+x_breaks    <- c(1, x_breaks[x_breaks > 1])
+x_limit     <- max(count_limit, max(x_breaks)) * 1.06
+
+y_scale <- scale_y_reverse(limits = c(N_ROWS + 0.5, 0.5), expand = c(0, 0))
+
+# Column of term labels on coloured ontology bands.
+# side = "left" (up-regulated, text right-aligned toward the bubbles) or
+# "right" (down-regulated, text left-aligned toward the bubbles)
+label_plot <- function(df, side = c("left", "right")) {
+  side <- match.arg(side)
+  # If this panel has fewer terms than the tallest one, stretch the last band
+  # down to the bottom so every label column ends at the same height
+  df <- df %>% mutate(band_ymax = ifelse(row == max(row), N_ROWS + 0.5, row + 0.5))
+  ggplot(df) +
+    geom_rect(aes(xmin = 0, xmax = 1, ymin = row - 0.5, ymax = band_ymax, fill = band_col),
+              colour = NA) +
+    geom_text(aes(x = if (side == "left") 0.985 else 0.015, y = row, label = label),
+              hjust = if (side == "left") 1 else 0,
+              size = LABEL_PT / .pt, colour = "grey15") +
+    scale_fill_identity() +
+    scale_x_continuous(limits = c(0, 1), expand = c(0, 0)) +
+    y_scale +
+    theme_void() +
+    theme(plot.margin = margin(0, 0, 0, 0))
+}
+
+# Bubble panel: number of genes per term, coloured by ontology
+bubble_plot <- function(df, show_x_title = FALSE) {
+  ggplot(df, aes(x = Significant, y = row, fill = Category)) +
+    geom_point(shape = 21, colour = "grey15", stroke = 0.35, size = POINT_SIZE) +
+    scale_fill_manual(values = CAT_POINT_COLORS, limits = CAT_LEVELS, drop = FALSE,
+                      name = NULL) +
+    scale_x_continuous(limits = c(1, x_limit), breaks = x_breaks,
+                       expand = expansion(mult = c(0.04, 0))) +
+    scale_y_reverse(limits = c(N_ROWS + 0.5, 0.5), expand = c(0, 0),
+                    breaks = seq_len(N_ROWS)) +
+    labs(x = if (show_x_title) "Number of genes" else NULL, y = NULL) +
+    theme_bw(base_size = AXIS_PT) +
+    theme(axis.text.y      = element_blank(),
+          axis.ticks.y     = element_blank(),
+          axis.text.x      = element_text(size = AXIS_PT, colour = "grey20"),
+          axis.title.x     = element_text(size = AXIS_PT + 0.5),
+          panel.grid.major = element_line(colour = "grey90", linewidth = 0.25),
+          panel.grid.minor = element_blank(),
+          panel.border     = element_rect(colour = "grey40", fill = NA, linewidth = 0.4),
+          plot.margin      = margin(0, 2, 0, 2))
+}
+
+# Header strip above each contrast block
+header_plot <- function(contrast) {
+  temps    <- strsplit(contrast, "vs")[[1]]           # e.g. "26vs16" -> c("26", "16")
+  deg_sign <- "°C"
+  ggplot() +
+    annotate("text", x = 0,   y = 0.5, hjust = 0, fontface = "bold", size = HEADER_PT / .pt,
+             label = paste0("Up-regulated at ", temps[1], " ", deg_sign)) +
+    annotate("text", x = 0.5, y = 0.5, hjust = 0.5, fontface = "bold", size = TITLE_PT / .pt,
+             label = paste0(temps[1], " vs ", temps[2], " ", deg_sign)) +
+    annotate("text", x = 1,   y = 0.5, hjust = 1, fontface = "bold", size = HEADER_PT / .pt,
+             label = paste0("Down-regulated at ", temps[1], " ", deg_sign)) +
+    scale_x_continuous(limits = c(0, 1), expand = c(0, 0)) +
+    scale_y_continuous(limits = c(0, 1), expand = c(0, 0)) +
+    theme_void()
+}
+```
+
+### 6c.3 Assemble and export
+
+```{r bubble-plot-render, fig.width=7.5, fig.height=9}
+plot_list <- list()
+for (i in seq_along(contrasts)) {
+  cn      <- contrasts[i]
+  is_last <- i == length(contrasts)
+  plot_list <- c(plot_list, list(
+    header_plot(cn),
+    label_plot(panels[[paste0(cn, "_up")]], side = "left"),
+    bubble_plot(panels[[paste0(cn, "_up")]],   show_x_title = is_last),
+    bubble_plot(panels[[paste0(cn, "_down")]], show_x_title = is_last),
+    label_plot(panels[[paste0(cn, "_down")]], side = "right")
+  ))
+}
+
+# One header row (A) spanning all 4 columns, then the 4 panels (B-E), per contrast
+design <- "
+AAAA
+BCDE
+FFFF
+GHIJ
+KKKK
+LMNO
+"
+HEADER_HEIGHT <- 0.1   # relative to a panel row (1)
+
+final_plot <- wrap_plots(plot_list, design = design,
+                         widths  = COLUMN_WIDTHS,
+                         heights = rep(c(HEADER_HEIGHT, 1), length(contrasts)),
+                         guides  = "collect") &
+  theme(legend.position  = "bottom",
+        legend.text      = element_text(size = LABEL_PT),
+        legend.key.size  = unit(0.35, "cm"),
+        legend.margin    = margin(0, 0, 0, 0))
+
+final_plot
+
+# Full-page width (~19 cm). If labels get clipped or crowded, increase width
+# or COLUMN_WIDTHS[c(1, 4)], or lower LABEL_PT.
+ggsave("GO_BubblePlots_6panel_elim_REVIGO.pdf", plot = final_plot,
+       width = 19, height = 23, units = "cm")
+ggsave("GO_BubblePlots_6panel_elim_REVIGO.png", plot = final_plot,
+       width = 19, height = 23, units = "cm", dpi = 600, bg = "white")
+
+# Abbreviated labels actually used in the figure, next to the full names
+# (for checking, and for the supplementary table)
+label_key <- bind_rows(panels, .id = "gene_set") %>%
+  dplyr::select(gene_set, Category, GO.ID, Term, label, Significant, elimFisher)
+write.csv(label_key, "GO_bubbleplot_labels.csv", row.names = FALSE)
+```
+
+
+ 
+
+

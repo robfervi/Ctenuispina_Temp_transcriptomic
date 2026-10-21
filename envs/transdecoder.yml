@@ -1,0 +1,6 @@
+# gffread + TransDecoder, used by 09_transdecoder.sh through `conda run`.
+name: transdecoder
+channels: [conda-forge, bioconda]
+dependencies:
+  - transdecoder=5.7.1
+  - gffread=0.12.9

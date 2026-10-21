@@ -1,0 +1,6 @@
+# SortMeRNA in its own env (the bioconda build in the main env crashes with
+# "Illegal instruction" on some CPUs, see the SORTMERNA_CMD notes in config.sh).
+name: sortmerna
+channels: [conda-forge, bioconda]
+dependencies:
+  - sortmerna=4.3.6

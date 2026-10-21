@@ -1,0 +1,5 @@
+# BBMap repair.sh, used by 02b_repair_pairs.sh.
+name: bbmap
+channels: [conda-forge, bioconda]
+dependencies:
+  - bbmap

@@ -1,0 +1,495 @@
+---
+title: "Differential gene expression (DESeq2) — Coscinasterias tenuispina thermal gradient"
+output:
+  html_document:
+    toc: true
+    toc_float: true
+    code_folding: show
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE, message = FALSE, warning = FALSE)
+```
+
+## Overview
+
+Coscinasterias tenuispina — thermal gradient (16 / 21 / 26 °C), 24 libraries, 8 per temperature.
+Genome: GCA_984588355.1 (eaCosTenu1.1); de novo transcriptome (StringTie merge, `MSTRG.*` gene ids,
+no published gene annotation for this assembly).
+
+Adapted from the *P. lividus* Fuencaliente CO2-vent DESeq2 script (same reusable-contrast-function
+structure). Changes from that version:
+
+- `treatment` (CC/CV/VV) → `temperature` (16/21/26)
+- `counts_curated_*.csv` (`;`-separated, pre-curated) → `counts_matrix.tsv` (tab-separated, straight
+  out of featureCounts — see `07_featurecounts.sh`)
+- sample metadata is parsed from the sample name itself (`Cten<temp>_<replicate>`); no separate
+  metadata table needed unless your sample names differ — see Section 1
+
+Three pairwise comparisons (matches the abstract: metabolism ~stable 16 vs 21 °C, then increases
+sharply at 26 °C):
+
+1. **21 vs 16** — warming from control to mid temperature
+2. **26 vs 16** — full warming, control vs. the temperature where the physiological/transcriptomic
+   threshold is seen
+3. **26 vs 21** — the step where the abstract's "non-linear" jump happens
+
+For `contrast(temperature, group1, group2)`: **"up"** always means higher in `group1` (the warmer
+group in all three comparisons as ordered above), **"down"** means higher in `group2`.
+
+This notebook only performs differential expression and exports gene lists; GO enrichment is done
+separately in `12_topGO.Rmd`.
+
+## 0. Libraries
+
+```{r libraries}
+# install.packages(c("dplyr", "ggplot2", "pheatmap", "RColorBrewer", "ComplexHeatmap", "circlize", "glmpca"))  # uncomment if needed
+# BiocManager::install(c("DESeq2", "apeglm", "ashr"))                                                          # uncomment if needed
+
+library(DESeq2)
+library(dplyr)
+library(ggplot2)
+library(pheatmap)
+library(RColorBrewer)
+library(ComplexHeatmap)
+library(circlize)
+```
+
+## 1. Import counts and build the DESeq2 object
+
+```{r import}
+# Run with the working directory set to the folder that holds counts_matrix.tsv
+# (output of 07_featurecounts.sh). All outputs are written there too.
+countData <- read.table("counts_matrix.tsv", header = TRUE, sep = "\t",
+                         row.names = 1, check.names = FALSE)
+
+# Sample metadata: parsed straight from the sample names (Cten16_1 ... Cten26_8).
+# If your sample names don't follow "Cten<temp>_<rep>", replace this block with
+# an explicit vector/table instead (e.g. read.table("samples.tsv", ...)).
+sample_names <- colnames(countData)
+temperature  <- sub("^Cten(\\d+)_.*", "\\1", sample_names)
+stopifnot(all(temperature %in% c("16", "21", "26")))  # fails loudly if the regex didn't match something
+
+colData <- data.frame(row.names = sample_names, temperature = temperature)
+table(colData$temperature)  # sanity check: should be 8/8/8
+
+dds <- DESeqDataSetFromMatrix(countData = countData, colData = colData, design = ~temperature)
+dds$temperature <- factor(dds$temperature, levels = c("16", "21", "26"))
+
+# Remove genes with zero counts across all samples
+keep <- rowSums(counts(dds)) >= 1
+dds <- dds[keep, ]
+```
+
+```{r outlier-check}
+# OPTIONAL: Cten26_7 had a much lower HISAT2 alignment rate than every other
+# sample (~67% vs 88-96%), with no contamination or BLAST hit explaining it.
+# Check the PCA below first - only uncomment this if it also clusters away
+# from its 26C replicates there.
+# dds <- dds[, colnames(dds) != "Cten26_7"]
+```
+
+## 2. Exploratory analysis
+
+```{r vst}
+vst_data <- vst(dds, blind = FALSE)
+```
+
+```{r sample-distance-heatmap, fig.width=8, fig.height=7}
+sampleDists <- dist(t(assay(vst_data)))
+sampleDistMatrix <- as.matrix(sampleDists)
+rownames(sampleDistMatrix) <- paste(vst_data$temperature, colnames(vst_data), sep = "_")
+colnames(sampleDistMatrix) <- NULL
+pheatmap(sampleDistMatrix,
+         clustering_distance_rows = sampleDists,
+         clustering_distance_cols = sampleDists,
+         col = colorRampPalette(rev(brewer.pal(9, "Blues")))(255))
+```
+
+```{r pca, fig.width=6, fig.height=5}
+# Standard PCA - this is the plot that tells you (a) whether 26C really
+# separates out (per the abstract) and (b) whether Cten26_7 behaves like
+# its replicates
+plotPCA(vst_data, intgroup = "temperature")
+```
+
+```{r glmpca, fig.width=6, fig.height=5}
+# Generalized PCA (glmpca) on raw counts - useful when variance structure is non-Gaussian
+library(glmpca)
+gpca <- glmpca(counts(dds), L = 2)
+gpca.dat <- gpca$factors
+gpca.dat$temperature <- dds$temperature
+ggplot(gpca.dat, aes(x = dim1, y = dim2, color = temperature)) +
+  geom_point(size = 3) + coord_fixed() + ggtitle("glmpca - Generalized PCA")
+```
+
+## 3. Fit the model once
+
+```{r fit-model}
+dds <- DESeq(dds)
+resultsNames(dds)
+
+# Thermal gradient palette (cool -> warm), consistent across all comparisons
+temperature_colors_all <- c(`16` = "#7E57C2", `21` = "#FFB547", `26` = "#F4682C")
+```
+
+## 4. Reusable function: one pairwise contrast, full workflow
+
+```{r run-contrast-function}
+run_contrast <- function(dds, group1, group2, label, outdir = ".") {
+
+  contrast_name <- paste0(group1, "vs", group2)
+  message("== Running contrast: ", label, " (", contrast_name, ") ==")
+
+  res <- results(dds, contrast = c("temperature", group1, group2))
+  cat("Significant (padj < 0.05):", sum(res$padj < 0.05, na.rm = TRUE), "\n")
+
+  write.csv(as.data.frame(res), file.path(outdir, paste0("deseq2_results_", contrast_name, ".csv")))
+
+  ## Volcano plot
+  res_df <- as.data.frame(res)
+  res_df$significant <- with(res_df, padj < 0.05 & abs(log2FoldChange) > 1)
+  print(
+    ggplot(res_df, aes(x = log2FoldChange, y = -log10(padj), color = significant)) +
+      geom_point() +
+      geom_hline(yintercept = -log10(0.05), linetype = "dashed", color = "red") +
+      geom_vline(xintercept = c(-1, 1), linetype = "dashed", color = "blue") +
+      scale_color_manual(values = c("grey", "lightgreen")) +
+      labs(title = paste("Volcano plot -", label), x = "Log2 fold change", y = "-Log10 adjusted p-value") +
+      theme_minimal()
+  )
+
+  ## MA plot
+  plotMA(res, main = paste("MA plot -", label))
+
+  ## Subset dds to the two groups being compared
+  sub_dds <- dds[, dds$temperature %in% c(group1, group2)]
+  sub_dds$temperature <- factor(sub_dds$temperature, levels = c(group2, group1))
+  n_dds <- normTransform(sub_dds, f = log2, pc = 1)
+
+  resSig <- subset(res, padj < 0.05)
+
+  ## Heatmap - top 100 most variable genes
+  topVar <- order(rowVars(assay(sub_dds), useNames = TRUE), decreasing = TRUE)[1:min(100, nrow(sub_dds))]
+  top_n_dds <- n_dds[topVar, ]
+  mat_var <- assay(top_n_dds) - rowMeans(assay(top_n_dds))
+  col.anno <- HeatmapAnnotation(temperature = colData(top_n_dds)$temperature,
+                                 col = list(temperature = temperature_colors_all[c(group1, group2)]))
+  expr_palette <- colorRamp2(c(min(mat_var), 0, max(mat_var)), c("#883BC1", "#F6E5DB", "#A53C2C"))
+  draw(Heatmap(mat_var, col = expr_palette, show_row_names = FALSE, show_column_names = FALSE,
+               name = "Expression", top_annotation = col.anno))
+
+  ## Heatmap - top 100 most significant genes (if any)
+  if (nrow(resSig) > 0) {
+    sorted_res <- resSig[order(resSig$padj), ]
+    top_sig <- na.omit(rownames(sorted_res)[1:min(100, nrow(sorted_res))])
+    mat_sig <- assay(n_dds)[top_sig, ]
+    mat_sig <- mat_sig - rowMeans(mat_sig)
+    draw(Heatmap(mat_sig, col = expr_palette, show_row_names = FALSE, show_column_names = TRUE,
+                 name = "Expression", top_annotation = col.anno, cluster_columns = FALSE))
+
+    ## Top gene, single-gene plot
+    topGene <- rownames(resSig)[which.min(resSig$padj)]
+    plotCounts(sub_dds, gene = topGene, intgroup = "temperature")
+  }
+
+  ## PCA restricted to DEGs
+  diff_genes <- rownames(res)[which(res$padj < 0.05)]
+  if (length(diff_genes) > 1) {
+    dge_dds <- n_dds[diff_genes, ]
+    pca <- plotPCA(dge_dds, intgroup = "temperature", returnData = TRUE)
+    percentVar <- round(100 * attr(pca, "percentVar"))
+    print(
+      ggplot(pca, aes(x = PC1, y = PC2, color = temperature)) +
+        geom_point(size = 3) +
+        labs(x = paste0("PC1 (", percentVar[1], "%)"), y = paste0("PC2 (", percentVar[2], "%)")) +
+        ggtitle(paste("PCA of DEGs -", label)) +
+        theme_minimal(base_size = 15) +
+        scale_color_manual(values = temperature_colors_all[c(group1, group2)])
+    )
+  }
+
+  ## Log fold-change shrinkage (ashr supports arbitrary contrasts, unlike apeglm)
+  resLFC <- lfcShrink(dds, contrast = c("temperature", group1, group2), type = "ashr")
+  plotMA(resLFC, main = paste("MA plot (shrunk LFC) -", label))
+
+  ## Export gene lists for downstream GO enrichment (12_topGO.Rmd)
+  # "up"   = higher at group1 (the warmer temperature in all 3 comparisons here)
+  # "down" = higher at group2
+  # Background universe for topGO: only the genes actually TESTED in this
+  # contrast, i.e. those with a non-NA adjusted p-value. Genes removed by
+  # DESeq2's independent filtering (low counts) or flagged as count outliers
+  # (Cook's distance) get padj = NA and could never have been called DE, so
+  # keeping them in the background would bias the enrichment. Independent
+  # filtering is applied per contrast, so the universe is contrast-specific.
+  universe_genes <- rownames(res)[!is.na(res$padj)]
+  cat("Genes tested (non-NA padj, topGO universe):", length(universe_genes), "\n")
+  deg_genes <- rownames(res)[which(res$padj < 0.05)]
+  up_genes  <- rownames(res)[which(res$padj < 0.05 & res$log2FoldChange > 1)]
+  down_genes <- rownames(res)[which(res$padj < 0.05 & res$log2FoldChange < -1)]
+
+  writeLines(universe_genes, file.path(outdir, paste0("universe_", contrast_name, ".txt")))
+  writeLines(deg_genes,  file.path(outdir, paste0("DEG_", contrast_name, ".txt")))
+  writeLines(up_genes,   file.path(outdir, paste0("DEG_", contrast_name, "_up.txt")))
+  writeLines(down_genes, file.path(outdir, paste0("DEG_", contrast_name, "_down.txt")))
+
+  invisible(list(res = res, resLFC = resLFC))
+}
+```
+
+## 5. Run the three comparisons
+
+### 21°C vs 16°C
+
+```{r contrast-21v16, fig.width=7, fig.height=6}
+res_21vs16 <- run_contrast(dds, "21", "16", "21C vs 16C (control to mid warming)")
+```
+
+### 26°C vs 16°C
+
+```{r contrast-26v16, fig.width=7, fig.height=6}
+res_26vs16 <- run_contrast(dds, "26", "16", "26C vs 16C (control to high warming)")
+```
+
+### 26°C vs 21°C
+
+```{r contrast-26v21, fig.width=6, fig.height=6}
+res_26vs21 <- run_contrast(dds, "26", "21", "26C vs 21C (the high-temperature jump)")
+```
+
+## 6. Figure 3 - PCA (A) + DEG bar plot (B)
+
+Two-panel figure for the paper:
+
+- **(A)** PCA of the variance-stabilised counts (`vst_data`, Section 2), one point per individual,
+  coloured with the same thermal palette used in the heatmaps (`temperature_colors_all`), with
+  95% confidence ellipses per temperature.
+- **(B)** Horizontal stacked bar plot of up/down-regulated DEGs per contrast, read from the
+  `DEG_<contrast>_up.txt` / `DEG_<contrast>_down.txt` files exported by `run_contrast()`
+  (`padj < 0.05` & `|log2FoldChange| > 1` - the same gene lists used for topGO), with
+  colours shared with Fig. 1 and the GO bubble plots (orange = up, purple = down).
+
+Panels are combined with `patchwork`, which aligns axes and adds the A/B tags.
+
+### 6.1 Settings
+
+```{r fig3-settings}
+library(patchwork)   # install.packages(c("patchwork", "ggrepel")) if needed
+
+# Number of most variable genes used for the PCA (plotPCA default = 500).
+# Report this value in the Methods / figure legend.
+PCA_NTOP <- 500
+
+# Samples to label on the PCA (e.g. the low-alignment-rate sample).
+# Set to character(0) to label none.
+PCA_LABEL_SAMPLES <- c("0")
+
+# Temperature labels shown in the legend
+temperature_labels <- c(`16` = "16 \u00B0C", `21` = "21 \u00B0C", `26` = "26 \u00B0C")
+
+# Contrast order (top to bottom in panel B) and display labels
+contrasts       <- c("21vs16", "26vs16", "26vs21")
+contrast_labels <- c("21vs16" = "21 vs 16 \u00B0C", "26vs16" = "26 vs 16 \u00B0C", "26vs21" = "26 vs 21 \u00B0C")
+
+# Segments narrower than this fraction of the longest bar get no label inside;
+# their counts are written next to the bar instead, after the total (avoids
+# text overflowing small segments such as the whole 21 vs 16 bar or the
+# up-regulated segments). Inside labels are written on two lines (count / %)
+# so they fit in fairly narrow segments.
+INSIDE_LABEL_MIN_FRAC <- 0.12
+
+# Shared theme so both panels look like one figure
+theme_fig <- theme_classic(base_size = 11) +
+  theme(axis.text         = element_text(colour = "black"),
+        axis.title        = element_text(size = 11),
+        legend.title      = element_blank(),
+        legend.text       = element_text(size = 10),
+        legend.key.size   = unit(0.45, "cm"),
+        plot.tag          = element_text(face = "bold", size = 14),
+        plot.margin       = margin(6, 10, 6, 6))
+```
+
+### 6.2 PCA data and sequencing-depth check
+
+```{r fig3-pca-data}
+pca_df <- plotPCA(vst_data, intgroup = "temperature", ntop = PCA_NTOP, returnData = TRUE)
+percentVar <- round(100 * attr(pca_df, "percentVar"))
+pca_df$temperature <- factor(pca_df$temperature, levels = c("16", "21", "26"))
+
+# Sequencing-depth check: library size ranges ~10x across samples. If PC1 or
+# PC2 tracks library size or size factors, the separation could partly be a
+# depth artefact (then consider the glmpca plot in Section 2 as a robustness
+# check). Spearman correlations, n = 24.
+depth_df <- data.frame(name     = colnames(dds),
+                       lib_size = colSums(counts(dds)),
+                       sf       = sizeFactors(dds))
+pca_depth <- merge(pca_df, depth_df, by = "name")
+
+depth_check <- data.frame(
+  axis     = c("PC1", "PC1", "PC2", "PC2"),
+  variable = c("library size", "size factor", "library size", "size factor"),
+  rho      = c(cor(pca_depth$PC1, pca_depth$lib_size, method = "spearman"),
+               cor(pca_depth$PC1, pca_depth$sf,       method = "spearman"),
+               cor(pca_depth$PC2, pca_depth$lib_size, method = "spearman"),
+               cor(pca_depth$PC2, pca_depth$sf,       method = "spearman")),
+  p        = c(cor.test(pca_depth$PC1, pca_depth$lib_size, method = "spearman", exact = FALSE)$p.value,
+               cor.test(pca_depth$PC1, pca_depth$sf,       method = "spearman", exact = FALSE)$p.value,
+               cor.test(pca_depth$PC2, pca_depth$lib_size, method = "spearman", exact = FALSE)$p.value,
+               cor.test(pca_depth$PC2, pca_depth$sf,       method = "spearman", exact = FALSE)$p.value)
+)
+depth_check$rho <- round(depth_check$rho, 2)
+depth_check$p   <- signif(depth_check$p, 2)
+depth_check
+```
+
+### 6.3 Panel A - PCA
+
+```{r fig3-pca-plot, fig.width=7, fig.height=4.5}
+pca_plot <- ggplot(pca_df, aes(x = PC1, y = PC2, colour = temperature, fill = temperature)) +
+  geom_hline(yintercept = 0, colour = "grey85", linewidth = 0.3) +
+  geom_vline(xintercept = 0, colour = "grey85", linewidth = 0.3) +
+  # 95% confidence ellipse per temperature (multivariate t, n = 8 per group)
+  stat_ellipse(geom = "polygon", type = "t", level = 0.95,
+               alpha = 0.12, linewidth = 0.4, show.legend = FALSE) +
+  geom_point(size = 2.8, shape = 21, colour = "grey20", stroke = 0.3) +
+  ggrepel::geom_text_repel(data = subset(pca_df, name %in% PCA_LABEL_SAMPLES),
+                           aes(label = name), colour = "grey20", size = 3,
+                           min.segment.length = 0, box.padding = 0.5,
+                           seed = 1, show.legend = FALSE) +
+  scale_colour_manual(values = temperature_colors_all, labels = temperature_labels) +
+  scale_fill_manual(values = temperature_colors_all, labels = temperature_labels) +
+  labs(x = paste0("PC1 (", percentVar[1], "% variance)"),
+       y = paste0("PC2 (", percentVar[2], "% variance)")) +
+  coord_cartesian(clip = "off") +  # 1:1 axes, so distances on PC1 and PC2 are comparable
+  theme_fig +
+  # legend inside the panel, top-right (empty corner in this PCA). In
+  # ggplot2 >= 3.5 the equivalent is legend.position = "inside" +
+  # legend.position.inside = c(0.99, 0.99)
+  theme(legend.position      = c(0.99, 0.99),
+        legend.justification = c(1, 1),
+        legend.background    = element_blank(),
+        legend.key.size      = unit(0.35, "cm"),
+        legend.spacing.y     = unit(0, "cm"))
+
+pca_plot
+```
+
+### 6.4 Panel B - DEG counts
+
+```{r fig3-deg-data}
+count_lines <- function(f) {
+  if (!file.exists(f)) {
+    stop("Missing file: ", f, " - run Section 5 first (or check your working directory with getwd()).")
+  }
+  length(readLines(f))
+}
+
+deg_counts <- bind_rows(lapply(contrasts, function(cn) {
+  data.frame(
+    contrast  = cn,
+    direction = c("Up-regulated", "Down-regulated"),
+    count     = c(count_lines(paste0("DEG_", cn, "_up.txt")),
+                  count_lines(paste0("DEG_", cn, "_down.txt")))
+  )
+}))
+
+# Bars are horizontal: Down-regulated starts at 0 (left), Up-regulated is
+# stacked to its right. Segment boundaries are computed explicitly and drawn
+# with geom_rect, so the stacking order never depends on factor levels.
+# Contrasts are placed top-to-bottom in the order of `contrasts`.
+deg_counts <- deg_counts %>%
+  mutate(contrast    = factor(contrast, levels = contrasts),
+         direction   = factor(direction, levels = c("Up-regulated", "Down-regulated")),
+         stack_order = ifelse(direction == "Down-regulated", 1, 2),
+         ypos        = length(contrasts) + 1 - as.numeric(contrast)) %>%
+  group_by(contrast) %>%
+  arrange(stack_order, .by_group = TRUE) %>%
+  mutate(total = sum(count),
+         pct   = round(100 * count / total),
+         xmax  = cumsum(count),
+         xmin  = xmax - count,
+         xmid  = (xmin + xmax) / 2) %>%
+  ungroup() %>%
+  mutate(fits_inside = count >= INSIDE_LABEL_MIN_FRAC * max(total))
+
+# Label at the end of each bar: the total, followed by the counts of any
+# segment too narrow to hold its own label
+outside_labels <- deg_counts %>%
+  filter(!fits_inside) %>%
+  group_by(contrast) %>%
+  summarise(extra = paste0(count, " ", ifelse(direction == "Up-regulated", "up", "down"),
+                           ", ", pct, "%", collapse = "; "),
+            .groups = "drop")
+
+totals <- deg_counts %>%
+  distinct(contrast, ypos, total) %>%
+  left_join(outside_labels, by = "contrast") %>%
+  mutate(label = ifelse(is.na(extra),
+                        format(total, big.mark = ",", trim = TRUE),
+                        paste0(format(total, big.mark = ",", trim = TRUE), "  (", extra, ")")))
+
+deg_counts
+totals
+```
+
+```{r fig3-deg-plot, fig.width=6, fig.height=3.5}
+# Shared palette across the paper: warm = higher at the warmer temperature,
+# cool = higher at the cooler one. Up = the orange of the GO bubble plot
+# (Biological Process); Down = the 16 °C purple of the PCA / Fig. 1 control.
+deg_colors      <- c("Down-regulated" = "#B9A3E3", "Up-regulated" = "#FFAE73")
+deg_text_colors <- c("Down-regulated" = "white",   "Up-regulated" = "white")
+
+BAR_HALF_HEIGHT <- 0.32
+x_max <- max(deg_counts$total)
+
+deg_barplot <- ggplot(deg_counts) +
+  geom_rect(aes(xmin = xmin, xmax = xmax,
+                ymin = ypos - BAR_HALF_HEIGHT, ymax = ypos + BAR_HALF_HEIGHT,
+                fill = direction),
+            colour = "white", linewidth = 0.3) +
+  geom_text(data = subset(deg_counts, fits_inside),
+            aes(x = xmid, y = ypos, label = paste0(count, "\n(", pct, "%)"),
+                colour = direction),
+            fontface = "bold", size = 3.1, lineheight = 0.9, show.legend = FALSE) +
+  geom_text(data = totals,
+            aes(x = total, y = ypos, label = label),
+            hjust = -0.08, fontface = "bold", size = 3.6) +
+  scale_fill_manual(values = deg_colors, name = NULL,
+                    breaks = c("Up-regulated", "Down-regulated")) +
+  scale_colour_manual(values = deg_text_colors, guide = "none") +
+  scale_y_continuous(breaks = length(contrasts):1,
+                     labels = contrast_labels[contrasts],
+                     expand = expansion(add = 0.5)) +
+  # Extra room on the right for the total labels
+  scale_x_continuous(limits = c(0, x_max * 1.15),
+                     breaks = scales::pretty_breaks(n = 4),
+                     labels = scales::label_comma(),
+                     expand = expansion(mult = c(0, 0))) +
+  labs(x = "Number of DEGs", y = NULL) +
+  theme_fig +
+  theme(legend.position   = "top",
+        legend.justification = "left",
+        axis.text.y       = element_text(face = "bold"),
+        axis.line.y       = element_blank(),
+        axis.ticks.y      = element_blank())
+
+deg_barplot
+```
+
+### 6.5 Combine and export
+
+```{r fig3-combine, fig.width=6.5, fig.height=7}
+fig3 <- (pca_plot / deg_barplot) +
+  plot_layout(heights = c(1.7, 1)) +
+  plot_annotation(tag_levels = "A")
+
+fig3
+
+# Full-page-width figure (~17 cm). Adjust height if the PCA panel looks squashed.
+ggsave("Fig3_PCA_DEG.pdf",  plot = fig3, width = 17, height = 18, units = "cm")
+ggsave("Fig3_PCA_DEG.png",  plot = fig3, width = 17, height = 18, units = "cm", dpi = 600, bg = "white")
+
+# Individual panels, in case they are needed separately
+ggsave("PCA_vst_temperature.pdf", plot = pca_plot,    width = 17, height = 11, units = "cm")
+ggsave("DEG_up_down_barplot.pdf", plot = deg_barplot, width = 17, height = 8,  units = "cm")
+```
