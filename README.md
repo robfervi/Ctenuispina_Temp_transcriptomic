@@ -7,7 +7,8 @@ Code used to process and analyse the RNA-seq data of a thermal-stress experiment
 
 The reference genome (GCA_984588355.1, eaCosTenu1.1, ATLASea/Genoscope) has no published gene annotation, so the gene set is built from the RNA-seq alignments themselves with StringTie. The pipeline also works with an annotated genome; see [Using the pipeline in another project](#using-the-pipeline-in-another-project).
 
-The manuscript is in preparation. The citation and the accession numbers of the raw data will be added here once they are available.
+The manuscript "Thermal plasticity suggests potential physiological thresholds in Coscinasterias tenuispina"
+is under review. The citation and the accession numbers of the raw data will be added here once they are available.
 
 ## Pipeline overview
 
