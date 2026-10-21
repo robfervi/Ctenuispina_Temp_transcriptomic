@@ -1,6 +1,3 @@
-# Ctenuispina_Temp_transcriptomic
-Analisis performed in "Thermal plasticity suggests potential physiological thresholds in Coscinasterias tenuispina"
-
 # Genome-based RNA-seq analysis of *Coscinasterias tenuispina* under thermal stress
 
 Code used to process and analyse the RNA-seq data of a thermal-stress experiment on the sea star *Coscinasterias tenuispina*. Individuals were kept at 16, 21 and 26 °C (8 individuals per temperature, 24 paired-end Illumina libraries). A bash pipeline goes from raw reads to a gene-by-sample count matrix and a functional annotation of the genes with eggNOG-mapper. Two R Markdown notebooks then run the differential expression analysis (DESeq2) and the GO enrichment (topGO) and produce the transcriptomic figures of the manuscript.
